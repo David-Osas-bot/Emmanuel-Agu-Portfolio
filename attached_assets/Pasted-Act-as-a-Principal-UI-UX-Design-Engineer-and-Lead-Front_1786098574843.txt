@@ -1,0 +1,61 @@
+Act as a Principal UI/UX Design Engineer and Lead Frontend Developer. I want you to build a sleek, modern, single-page developer portfolio inspired by mojisolaalegbe.com.
+
+### Tech Stack Specifications
+- Framework: Next.js 14+ (App Router, React, TypeScript)
+- Styling: Tailwind CSS (utilizing a refined dark/light theme palette, CSS custom properties)
+- UI/Icons: Lucide React icons, Radix UI (or shadcn/ui primitives for dialogs/modals)
+- Animations: Framer Motion for scroll reveals, hover states, and smooth transitions
+- Layout & Responsiveness: Fully responsive across mobile, tablet, and desktop viewports
+
+### Visual & Design System Guidelines
+- Typography: Clean sans-serif font (e.g., Inter, Plus Jakarta Sans, or Geist) with distinct typographic hierarchy.
+- Color Palette: Premium dark/charcoal background (#0B0F17 or #111827), subtle slate borders (#1E293B), high-contrast white header text, muted gray body text, and a vibrant accent accent color (e.g., Violet #8B5CF6, Emerald, or Cyan).
+- Micro-Interactions: Subtle hover glows on project cards, smooth-scroll menu jumps, interactive badge highlights, and smooth scroll animations.
+
+### Component & Section Requirements
+
+1. Sticky Header Navigation
+   - Left: Minimal typography logo ("NAME.").
+   - Right: Navigation links (Intro, About, Works, Awards, Articles, Say Hello).
+   - Mobile: Responsive hamburger menu drawer.
+
+2. Hero & Quick Bio Section
+   - Large hero headline: "Hello World, I am [Name]. Senior Software Engineer."
+   - Social icon bar (GitHub, LinkedIn, Twitter/X, Medium, Instagram).
+   - Executive Bio block highlighting years of experience, leadership metrics, and core focus areas.
+   - Dual Call-to-Action (CTA) buttons:
+     * Primary: "Book a Call" (opens a clean modal trigger or Calendly embed).
+     * Secondary: "Download CV" (triggers PDF download action).
+
+3. Categorized Technical Expertise (Skills Matrix)
+   - Pill/badge grid grouped into clear categories:
+     * Frontend (React, Next.js, Vue, TypeScript, Tailwind CSS)
+     * Backend & API (Node.js, Express, GraphQL, PostgreSQL, MongoDB, REST)
+     * Cloud & DevOps (GCP, AWS, Docker, CI/CD, BigQuery)
+
+4. Experience & Education Timeline
+   - Vertical timeline or structured card layout detailing work history.
+   - For each role: Company name, job title, date range, brief metric-driven bullet points, and tech stack tags.
+   - Education section covering MSc/BSc degrees and relevant bootcamps/certifications.
+
+5. Featured Works / Portfolio Grid
+   - Grid of interactive cards representing key software projects.
+   - Card anatomy: Project preview image/mockup, project title, category tag (Full-Stack, Mobile, AI, Fintech), detailed description, dynamic tech tags, and a "View Project" external link button.
+
+6. Awards & Recognition Banner
+   - Timeline/list of key achievements, industry rankings, and accolades with dates and issuing organizations.
+
+7. Engineering Articles / Thought Leadership
+   - Grid of preview cards for technical blog posts.
+   - Includes reading time estimate, category tag (e.g., DEV, ARCHITECTURE, GROWTH), title, and arrow link.
+
+8. Testimonials Section
+   - Carousel or multi-column grid displaying quotes from Engineering Managers and Product Leads, complete with headshots, names, and titles.
+
+9. Contact & Footer ("Say Hello")
+   - Contact CTA section featuring a direct mailto link, interactive contact form (Name, Email, Message), social link row, and a clean copyright footer.
+
+### Data Architecture
+Please store all project details, work history, skills, awards, and testimonials in a structured `data/content.ts` TypeScript file so that content can easily be edited or replaced without touching UI components.
+
+Please generate the complete codebase, modular components, and mock data setup step-by-step.
