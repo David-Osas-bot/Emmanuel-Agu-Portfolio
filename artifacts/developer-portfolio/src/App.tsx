@@ -1,7 +1,15 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
-import { ArrowDownRight, ArrowUpRight, Check, Download, ExternalLink, Menu, X } from 'lucide-react';
+import {
+  ArrowDownRight,
+  ArrowUpRight,
+  Check,
+  Download,
+  ExternalLink,
+  Menu,
+  X,
+} from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { FormEvent, useEffect, useRef, useState } from 'react';
 import { Route, Switch, Router as WouterRouter } from 'wouter';
@@ -11,17 +19,42 @@ import '@/index.css';
 
 const queryClient = new QueryClient();
 
-function Reveal({ children, className = '', delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
+function Reveal({
+  children,
+  className = '',
+  delay = 0,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  delay?: number;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
+
   useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) { setVisible(true); observer.disconnect(); }
-    }, { threshold: 0.12 });
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.12 }
+    );
+
     if (ref.current) observer.observe(ref.current);
     return () => observer.disconnect();
   }, []);
-  return <div ref={ref} className={`reveal ${visible ? 'visible' : ''} ${delay ? `delay-${delay}` : ''} ${className}`}>{children}</div>;
+
+  return (
+    <div
+      ref={ref}
+      className={`reveal ${visible ? 'visible' : ''} ${delay ? `delay-${delay}` : ''
+        } ${className}`}
+    >
+      {children}
+    </div>
+  );
 }
 
 function scrollToSection(id: string, closeMenu?: () => void) {
@@ -32,81 +65,736 @@ function scrollToSection(id: string, closeMenu?: () => void) {
 function Header({ onBookCall }: { onBookCall: () => void }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
-    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
-  const navItems = [['intro', 'Intro'], ['about', 'About'], ['work', 'Works'], ['awards', 'Awards'], ['articles', 'Articles']];
-  return <header className={`nav-wrap ${scrolled ? 'scrolled' : ''}`}><div className="container nav">
-    <button className="brand" onClick={() => scrollToSection('intro', () => setMenuOpen(false))} data-testid="button-brand"><span className="brand-mark" aria-hidden="true" /> AGU EMMANUEL</button>
-    <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Close menu' : 'Open menu'} data-testid="button-mobile-menu">{menuOpen ? <X size={22} /> : <Menu size={22} />}</button>
-    <nav className={`nav-links ${menuOpen ? 'open' : ''}`} aria-label="Main navigation">{navItems.map(([id, label]) => <button className="nav-link" key={id} onClick={() => scrollToSection(id, () => setMenuOpen(false))} data-testid={`button-nav-${id}`}>{label}</button>)}<button className="nav-cta" onClick={() => { setMenuOpen(false); onBookCall(); }} data-testid="button-nav-contact">Say hello <ArrowUpRight size={13} /></button></nav>
-  </div></header>;
+
+  const navItems = [
+    ['intro', 'Intro'],
+    ['about', 'About'],
+    ['work', 'Works'],
+    ['awards', 'Awards'],
+    ['articles', 'Articles'],
+  ];
+
+  return (
+    <header className={`nav-wrap ${scrolled ? 'scrolled' : ''}`}>
+      <div className="container nav">
+        <button
+          className="brand"
+          onClick={() => scrollToSection('intro', () => setMenuOpen(false))}
+          data-testid="button-brand"
+        >
+          <span className="brand-mark" aria-hidden="true" /> GENZ MANAGER
+        </button>
+        <button
+          className="menu-toggle"
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          data-testid="button-mobile-menu"
+        >
+          {menuOpen ? <X size={22} /> : <Menu size={22} />}
+        </button>
+        <nav
+          className={`nav-links ${menuOpen ? 'open' : ''}`}
+          aria-label="Main navigation"
+        >
+          {navItems.map(([id, label]) => (
+            <button
+              className="nav-link"
+              key={id}
+              onClick={() => scrollToSection(id, () => setMenuOpen(false))}
+              data-testid={`button-nav-${id}`}
+            >
+              {label}
+            </button>
+          ))}
+          <button
+            className="nav-cta"
+            onClick={() => {
+              setMenuOpen(false);
+              onBookCall();
+            }}
+            data-testid="button-nav-contact"
+          >
+            Say hello <ArrowUpRight size={13} />
+          </button>
+        </nav>
+      </div>
+    </header>
+  );
 }
 
 function Hero({ onBookCall }: { onBookCall: () => void }) {
   const downloadProfile = () => {
-    const profile = `${content.name}\n${content.role}, ${content.company}\n\n${content.profile}\n\nExperience\n${content.experience.map((item) => `${item.role}, ${item.company} (${item.period})`).join('\n')}\n\n${content.email}\n${content.phone}`;
+    const profile = `${content.name}\n${content.role}, ${content.company}\n\n${content.profile}\n\nExperience\n${content.experience
+      .map((item) => `${item.role}, ${item.company} (${item.period})`)
+      .join('\n')}\n\n${content.email}\n${content.phone}`;
     const url = URL.createObjectURL(new Blob([profile], { type: 'text/plain' }));
-    const link = document.createElement('a'); link.href = url; link.download = 'Agu-Emmanuel-Profile.txt'; link.click(); URL.revokeObjectURL(url);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'Agu-Emmanuel-Profile.txt';
+    link.click();
+    URL.revokeObjectURL(url);
   };
-  return <section className="hero" id="intro"><div className="container hero-grid"><div>
-    <Reveal><div className="hero-kicker eyebrow"><span className="pulse" /> Managing hospitality with intent</div></Reveal>
-    <Reveal delay={1}><h1 className="hero-title">Agu <em>Emmanuel.</em><br />Making room<br />for better.</h1></Reveal>
-    <Reveal delay={2}><p className="hero-lede">{content.role} at {content.company}. I build memorable guest experiences, high-performing teams, and food and beverage businesses with the discipline to grow well.</p></Reveal>
-    <Reveal delay={3}><div className="hero-actions"><button className="button button-primary" onClick={onBookCall} data-testid="button-book-call">Book a conversation <ArrowUpRight size={15} /></button><button className="button button-quiet" onClick={downloadProfile} data-testid="button-download-cv"><Download size={15} /> Download profile</button></div></Reveal>
-   </div><Reveal className="hero-side" delay={2}><div className="portrait-card" aria-label="Portrait of Agu Emmanuel"><img className="portrait-image" src={portraitImage} alt="Agu Emmanuel in a tailored suit" /><div className="portrait-label"><strong>On the floor, in the detail</strong>Hospitality operator / team builder /<br />commercially curious</div></div><div className="hero-note"><span><strong>Based in</strong> Lagos, Nigeria</span><span><strong>Focus</strong> People · place · performance</span></div></Reveal></div></section>;
+
+  return (
+    <section className="hero" id="intro">
+      <div className="container hero-grid">
+        <div>
+          <Reveal>
+            <div className="hero-kicker eyebrow">
+              <span className="pulse" /> Managing hospitality with intent
+            </div>
+          </Reveal>
+          <Reveal delay={1}>
+            <h1 className="hero-title">
+              GenZ <em>Manager.</em>
+              <br />
+              Making room
+              <br />
+              for better.
+            </h1>
+          </Reveal>
+          <Reveal delay={2}>
+            <p className="hero-lede">
+              {content.role} at {content.company}. {content.name} is a career-driven entrepreneur and legal professional with strong interests in business development, hospitality management, and technology-driven enterprise solutions. He is committed to building sustainable businesses through strategic leadership, operational efficiency, and innovative thinking. With a solid foundation in law and several years of managerial experience in the hospitality industry, he brings discipline, analytical thinking, and strong organizational skills to business leadership.
+
+            </p>
+          </Reveal>
+          <Reveal delay={3}>
+            <div className="hero-actions">
+              <button
+                className="button button-primary"
+                onClick={onBookCall}
+                data-testid="button-book-call"
+              >
+                Book a conversation <ArrowUpRight size={15} />
+              </button>
+              <button
+                className="button button-quiet"
+                onClick={downloadProfile}
+                data-testid="button-download-cv"
+              >
+                <Download size={15} /> Download profile
+              </button>
+            </div>
+          </Reveal>
+        </div>
+        <Reveal className="hero-side" delay={2}>
+          <div className="portrait-card" aria-label="Portrait of Agu Emmanuel">
+            <img
+              className="portrait-image"
+              src={portraitImage}
+              alt="Agu Emmanuel in a tailored suit"
+            />
+            <div className="portrait-label">
+              <strong>On the floor, in the detail</strong>
+              Hospitality operator / team builder /<br />
+              commercially curious / Legal Professional.
+            </div>
+          </div>
+          <div className="hero-note">
+            <span>
+              <strong>Based in</strong> Lagos, Nigeria
+            </span>
+            <span>
+              <strong>Focus</strong> People · place · performance
+            </span>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
 }
 
 function About() {
-  return <section className="section dark-section" id="about"><div className="container"><Reveal><div className="section-header"><span className="eyebrow">01 / The short version</span><p className="section-intro">The useful context, before the initiatives.</p></div></Reveal><div className="about-grid"><Reveal><span className="eyebrow">A little about me</span></Reveal><Reveal delay={1}><div><p className="about-copy">I believe hospitality is built in the <span>small, repeatable details</span>: the welcome at the door, the handoff between teams, the supplier who can be trusted, and the reason a guest decides to come back.</p><div className="about-details"><div><span className="stat-number">5+</span><span className="stat-label">years in hospitality leadership</span></div><div><span className="stat-number">3</span><span className="stat-label">operating lenses: guest, team, business</span></div><div><span className="stat-number">1</span><span className="stat-label">belief: good places are built together</span></div></div></div></Reveal></div></div></section>;
+  return (
+    <section className="section dark-section" id="about">
+      <div className="container">
+        <Reveal>
+          <div className="section-header">
+            <span className="eyebrow">01 / The short version</span>
+            <p className="section-intro">The useful context, before the initiatives.</p>
+          </div>
+        </Reveal>
+        <div className="about-grid">
+          <Reveal>
+            <span className="eyebrow">A little about me</span>
+          </Reveal>
+          <Reveal delay={1}>
+            <div>
+              <p className="about-copy">
+               {content.name} is dedicated to continuous learning, personal growth, 
+                and creating impactful ventures that generate value and opportunities for others.<br/>
+                <span>Passionate about entrepreneurship and service excellence</span>{' '}: <br/>
+                he continually seeks opportunities to expand his expertise and develop solutions 
+                that improve business performance and deliver meaningful experiences to customers and communities.
+              </p>
+              <div className="about-details">
+                <div>
+                  <span className="stat-number">5+</span>
+                  <span className="stat-label">years in hospitality leadership</span>
+                </div>
+                <div>
+                  <span className="stat-number">3</span>
+                  <span className="stat-label">
+                    operating lenses: guest, team, business
+                  </span>
+                </div>
+                <div>
+                  <span className="stat-number">1</span>
+                  <span className="stat-label">belief: good places are built together</span>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
 }
 
-function Skills() {
-  return <section className="section" id="skills"><div className="container"><Reveal><div className="section-header"><h2 className="section-title">The work is<br /><em>in the details.</em></h2><p className="section-intro">The capabilities I bring to a hospitality business are practical, human, and accountable to the floor.</p></div></Reveal><div className="skills-grid">{content.skills.map((group, index) => <Reveal key={group.label} delay={index + 1}><div className="skill-group"><h3>{group.label}</h3><div className="skill-list">{group.items.map((skill) => <span className="skill-pill" key={skill} data-testid={`skill-${skill.toLowerCase().replaceAll(' ', '-')}`}>{skill}</span>)}</div></div></Reveal>)}</div></div></section>;
+function EducationGroup() {
+  return (
+    <section className="section" id="education">
+      <div className="container">
+        <Reveal>
+          <div className="section-header">
+            <h2 className="section-title">
+              Grounded in
+              <br />
+              <em>craft & learning.</em>
+            </h2>
+            <p className="section-intro">
+              Academic qualifications, industry certifications, and executive training that establish a rigorous foundation in hospitality operations and business leadership.
+            </p>
+          </div>
+        </Reveal>
+        <div className="skills-grid">
+          {content.educations.map((group, index) => (
+            <Reveal key={group.label} delay={index + 1}>
+              <div className="skill-group">
+                <h3>{group.label}</h3>
+                <div className="skill-list">
+                  {group.items.map((skill) => (
+                    <span
+                      className="skill-pill"
+                      key={skill}
+                      data-testid={`skill-${skill.toLowerCase().replaceAll(' ', '-')}`}
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }
 
 function Experience() {
-  return <section className="section dark-section" id="experience"><div className="container"><Reveal><div className="section-header"><span className="eyebrow">02 / The long version</span><p className="section-intro">A record of putting the guest, the team, and the commercial reality in the same room.</p></div></Reveal><div className="timeline-wrap"><Reveal><h2 className="section-title">Work that<br /><em>holds up.</em></h2></Reveal><div className="timeline">{content.experience.map((item, index) => <Reveal key={`${item.company}-${item.period}`} delay={index + 1}><article className="timeline-item" data-testid={`experience-${index}`}><div className="timeline-date">{item.period}</div><div><h3 className="timeline-role">{item.role}</h3><p className="timeline-company">{item.company}</p><p className="timeline-desc">{item.description}</p><div className="timeline-tags">{item.tags.map((tag) => <span className="tech-pill" key={tag}>{tag}</span>)}</div></div></article></Reveal>)}</div></div><Reveal><div className="education"><span className="eyebrow">Education & other signals</span><div className="education-list">{content.education.map((item) => <div className="education-card" key={item.title}><h4>{item.title}</h4><p>{item.school}</p></div>)}</div></div></Reveal></div></section>;
+  return (
+    <section className="section dark-section" id="experience">
+      <div className="container">
+        <Reveal>
+          <div className="section-header">
+            <span className="eyebrow">02 / The long version</span>
+            <p className="section-intro">
+              A record of putting the guest, the team, and the commercial reality in the same
+              room.
+            </p>
+          </div>
+        </Reveal>
+        <div className="timeline-wrap">
+          <Reveal>
+            <h2 className="section-title">
+              Work that
+              <br />
+              <em>holds up.</em>
+            </h2>
+          </Reveal>
+          <div className="timeline">
+            {content.experience.map((item, index) => (
+              <Reveal key={`${item.company}-${item.period}`} delay={index + 1}>
+                <article className="timeline-item" data-testid={`experience-${index}`}>
+                  <div className="timeline-date">{item.period}</div>
+                  <div>
+                    <h3 className="timeline-role">{item.role}</h3>
+                    <p className="timeline-company">{item.company}</p>
+                    <p className="timeline-desc">{item.description}</p>
+                    <div className="timeline-tags">
+                      {item.tags.map((tag) => (
+                        <span className="tech-pill" key={tag}>
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+        <Reveal>
+          <div className="education">
+            <span className="eyebrow">Education & other signals</span>
+            <div className="education-list">
+              {content.education.map((item) => (
+                <div className="education-card" key={item.title}>
+                  <h4>{item.title}</h4>
+                  <p>{item.school}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
 }
 
-function ProjectArt({ project }: { project: Project }) { return <div className={`project-art ${project.color}`}><div className="art-grid" /><div className="art-window" /><div className="art-number">{project.number}</div></div>; }
+function ProjectArt({ project }: { project: Project }) {
+  return (
+    <div className={`project-art ${project.color}`}>
+      <div className="art-grid" />
+      <div className="art-window" />
+      <div className="art-number">{project.number}</div>
+    </div>
+  );
+}
 
 function Works() {
-  return <section className="section work-section" id="work"><div className="container"><Reveal><div className="section-header"><h2 className="section-title">Selected<br /><em>initiatives.</em></h2><p className="section-intro">Operating ideas where the guest, the team, and the business can all move forward together.</p></div></Reveal><div className="projects">{content.projects.map((project, index) => <Reveal key={project.id} delay={(index % 3) + 1}><article className="project-card" data-testid={`project-card-${project.id}`}><ProjectArt project={project} /><div className="project-body"><div className="project-meta"><span>{project.category}</span><span>Initiative {project.number}</span></div><h3 className="project-title">{project.title}</h3><p className="project-description">{project.description}</p><div className="project-footer"><div className="skill-list">{project.tags.map((tag) => <span className="tech-pill" key={tag}>{tag}</span>)}</div><a className="project-link" href={project.href} data-testid={`link-project-${project.id}`}>Explore <ExternalLink size={14} /></a></div></div></article></Reveal>)}</div></div></section>;
+  return (
+    <section className="section work-section" id="work">
+      <div className="container">
+        <Reveal>
+          <div className="section-header">
+            <h2 className="section-title">
+              Selected
+              <br />
+              <em>initiatives.</em>
+            </h2>
+            <p className="section-intro">
+              Operating ideas where the guest, the team, and the business can all move forward
+              together.
+            </p>
+          </div>
+        </Reveal>
+        <div className="projects">
+          {content.projects.map((project, index) => (
+            <Reveal key={project.id} delay={(index % 3) + 1}>
+              <article
+                className="project-card"
+                data-testid={`project-card-${project.id}`}
+              >
+                <ProjectArt project={project} />
+                <div className="project-body">
+                  <div className="project-meta">
+                    <span>{project.category}</span>
+                    <span>Initiative {project.number}</span>
+                  </div>
+                  <h3 className="project-title">{project.title}</h3>
+                  <p className="project-description">{project.description}</p>
+                  <div className="project-footer">
+                    <div className="skill-list">
+                      {project.tags.map((tag) => (
+                        <span className="tech-pill" key={tag}>
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                    <a
+                      className="project-link"
+                      href={project.href}
+                      data-testid={`link-project-${project.id}`}
+                    >
+                      Explore <ExternalLink size={14} />
+                    </a>
+                  </div>
+                </div>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }
 
 function Awards() {
-  return <section className="section awards" id="awards"><div className="container"><Reveal><div className="section-header"><div><span className="eyebrow">03 / Recognition</span><h2 className="section-title">A few<br /><em>markers.</em></h2></div><p className="section-intro">Recognition is a lagging indicator. Still, it is meaningful when the work gets noticed by the people closest to it.</p></div></Reveal><div className="award-list">{content.awards.map((award, index) => <Reveal key={award.name} delay={(index % 3) + 1}><div className="award-row" data-testid={`award-${index}`}><span className="award-year">{award.year}</span><span className="award-name">{award.name}</span><span className="award-org">{award.organization}</span><ArrowUpRight size={16} /></div></Reveal>)}</div></div></section>;
+  return (
+    <section className="section awards" id="awards">
+      <div className="container">
+        <Reveal>
+          <div className="section-header">
+            <div>
+              <span className="eyebrow">03 / Recognition</span>
+              <h2 className="section-title">
+                A few
+                <br />
+                <em>markers.</em>
+              </h2>
+            </div>
+            <p className="section-intro">
+              Recognition is a lagging indicator. Still, it is meaningful when the work gets
+              noticed by the people closest to it.
+            </p>
+          </div>
+        </Reveal>
+        <div className="award-list">
+          {content.awards.map((award, index) => (
+            <Reveal key={award.name} delay={(index % 3) + 1}>
+              <div className="award-row" data-testid={`award-${index}`}>
+                <span className="award-year">{award.year}</span>
+                <span className="award-name">{award.name}</span>
+                <span className="award-org">{award.organization}</span>
+                <ArrowUpRight size={16} />
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }
 
 function Articles() {
-  return <section className="section" id="articles"><div className="container"><Reveal><div className="section-header"><h2 className="section-title">Thinking<br /><em>out loud.</em></h2><p className="section-intro">Notes on service, teams, and the operating choices that make a hospitality business worth returning to.</p></div></Reveal><div className="article-grid">{content.articles.map((article, index) => <a className="article-card" href={article.href} key={article.title} data-testid={`link-article-${index}`}><span className="article-tag">{article.category}</span><h3>{article.title}</h3><div className="article-bottom"><span>{article.readTime}</span><span className="arrow-circle"><ArrowDownRight size={15} /></span></div></a>)}</div></div></section>;
+  return (
+    <section className="section" id="articles">
+      <div className="container">
+        <Reveal>
+          <div className="section-header">
+            <h2 className="section-title">
+              Thinking
+              <br />
+              <em>out loud.</em>
+            </h2>
+            <p className="section-intro">
+              Notes on service, teams, and the operating choices that make a hospitality
+              business worth returning to.
+            </p>
+          </div>
+        </Reveal>
+        <div className="article-grid">
+          {content.articles.map((article, index) => (
+            <a
+              className="article-card"
+              href={article.href}
+              key={article.title}
+              data-testid={`link-article-${index}`}
+            >
+              <span className="article-tag">{article.category}</span>
+              <h3>{article.title}</h3>
+              <div className="article-bottom">
+                <span>{article.readTime}</span>
+                <span className="arrow-circle">
+                  <ArrowDownRight size={15} />
+                </span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }
 
 function Testimonials() {
-  return <section className="section testimonial-section"><div className="container"><Reveal><div className="section-header"><span className="eyebrow">The good kind of feedback</span><p className="section-intro">From people I have been lucky enough to build alongside.</p></div></Reveal><div className="quote-grid">{content.testimonials.map((item, index) => <Reveal key={item.name} delay={index + 1}><article className="quote-card" data-testid={`testimonial-${index}`}><div><span className="quote-mark">“</span><p className="quote">{item.quote}</p></div><div className="person"><span className="avatar">{item.initials}</span><span><span className="person-name">{item.name}</span><span className="person-role">{item.role}</span></span></div></article></Reveal>)}</div></div></section>;
+  return (
+    <section className="section testimonial-section">
+      <div className="container">
+        <Reveal>
+          <div className="section-header">
+            <span className="eyebrow">The good kind of feedback</span>
+            <p className="section-intro">
+              From people I have been lucky enough to build alongside.
+            </p>
+          </div>
+        </Reveal>
+        <div className="quote-grid">
+          {content.testimonials.map((item, index) => (
+            <Reveal key={item.name} delay={index + 1}>
+              <article className="quote-card" data-testid={`testimonial-${index}`}>
+                <div>
+                  <span className="quote-mark">“</span>
+                  <p className="quote">{item.quote}</p>
+                </div>
+                <div className="person">
+                  <span className="avatar">{item.initials}</span>
+                  <span>
+                    <span className="person-name">{item.name}</span>
+                    <span className="person-role">{item.role}</span>
+                  </span>
+                </div>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }
 
 function Contact() {
   const [sent, setSent] = useState(false);
-  const submit = (event: FormEvent<HTMLFormElement>) => { event.preventDefault(); setSent(true); event.currentTarget.reset(); };
-  return <section className="section contact-section" id="contact"><div className="container"><div className="contact-grid"><Reveal><div><span className="eyebrow">04 / Your turn</span><h2 className="contact-title">Say<br /><span>hello.</span></h2><p className="contact-copy">Have a new hospitality idea, a partnership to explore, or a team and operation ready for its next chapter? I would like to hear about it.</p><a className="mail-link" href={`mailto:${content.email}`} data-testid="link-email">{content.email} <ArrowUpRight size={15} /></a></div></Reveal><Reveal delay={1}><form className="contact-form" onSubmit={submit} data-testid="form-contact">{sent ? <div className="form-success" data-testid="status-contact-success"><Check size={17} /> Thanks — I will get back to you within two working days.</div> : <><div className="field"><label htmlFor="contact-name">Your name</label><input id="contact-name" name="name" required placeholder="Your name" data-testid="input-contact-name" /></div><div className="field"><label htmlFor="contact-email">Email address</label><input id="contact-email" name="email" type="email" required placeholder="you@company.com" data-testid="input-contact-email" /></div><div className="field"><label htmlFor="contact-message">What are you working on?</label><textarea id="contact-message" name="message" required placeholder="A little context goes a long way..." data-testid="input-contact-message" /></div><button className="button button-primary" type="submit" data-testid="button-send-message">Send message <ArrowUpRight size={15} /></button></>}</form></Reveal></div><footer className="footer"><span>© 2025 Agu Emmanuel. Hospitality, with intent.</span><div className="socials">{content.socials.map((social) => <a className="social-link" href={social.href} target="_blank" rel="noreferrer" aria-label={social.label} key={social.label} data-testid={`link-social-${social.label.toLowerCase().replaceAll(' ', '-')}`}>{social.label}</a>)}</div></footer></div></section>;
+
+  const submit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setSent(true);
+    event.currentTarget.reset();
+  };
+
+  return (
+    <section className="section contact-section" id="contact">
+      <div className="container">
+        <div className="contact-grid">
+          <Reveal>
+            <div>
+              <span className="eyebrow">04 / Your turn</span>
+              <h2 className="contact-title">
+                Say
+                <br />
+                <span>hello.</span>
+              </h2>
+              <p className="contact-copy">
+                Have a new hospitality idea, a partnership to explore, or a team and operation
+                ready for its next chapter? I would like to hear about it.
+              </p>
+              <a
+                className="mail-link"
+                href={`mailto:${content.email}`}
+                data-testid="link-email"
+              >
+                {content.email} <ArrowUpRight size={15} />
+              </a>
+            </div>
+          </Reveal>
+          <Reveal delay={1}>
+            <form className="contact-form" onSubmit={submit} data-testid="form-contact">
+              {sent ? (
+                <div className="form-success" data-testid="status-contact-success">
+                  <Check size={17} /> Thanks — I will get back to you within two working
+                  days.
+                </div>
+              ) : (
+                <>
+                  <div className="field">
+                    <label htmlFor="contact-name">Your name</label>
+                    <input
+                      id="contact-name"
+                      name="name"
+                      required
+                      placeholder="Your name"
+                      data-testid="input-contact-name"
+                    />
+                  </div>
+                  <div className="field">
+                    <label htmlFor="contact-email">Email address</label>
+                    <input
+                      id="contact-email"
+                      name="email"
+                      type="email"
+                      required
+                      placeholder="you@company.com"
+                      data-testid="input-contact-email"
+                    />
+                  </div>
+                  <div className="field">
+                    <label htmlFor="contact-message">What are you working on?</label>
+                    <textarea
+                      id="contact-message"
+                      name="message"
+                      required
+                      placeholder="A little context goes a long way..."
+                      data-testid="input-contact-message"
+                    />
+                  </div>
+                  <button
+                    className="button button-primary"
+                    type="submit"
+                    data-testid="button-send-message"
+                  >
+                    Send message <ArrowUpRight size={15} />
+                  </button>
+                </>
+              )}
+            </form>
+          </Reveal>
+        </div>
+        <footer className="footer">
+          <span>© 2025 Agu Emmanuel. Hospitality, with intent.</span>
+          <div className="socials">
+            {content.socials.map((social) => (
+              <a
+                className="social-link"
+                href={social.href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={social.label}
+                key={social.label}
+                data-testid={`link-social-${social.label.toLowerCase().replaceAll(' ', '-')}`}
+              >
+                {social.label}
+              </a>
+            ))}
+          </div>
+        </footer>
+      </div>
+    </section>
+  );
 }
 
 function CallModal({ onClose }: { onClose: () => void }) {
   const [selected, setSelected] = useState('Tuesday · 10:00 AM');
   const [confirmed, setConfirmed] = useState(false);
-  useEffect(() => { const closeOnEscape = (event: KeyboardEvent) => { if (event.key === 'Escape') onClose(); }; document.addEventListener('keydown', closeOnEscape); return () => document.removeEventListener('keydown', closeOnEscape); }, [onClose]);
-  return <AnimatePresence><motion.div className="modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(event) => { if (event.currentTarget === event.target) onClose(); }}><motion.div className="modal" initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 20, opacity: 0 }} role="dialog" aria-modal="true" aria-labelledby="call-modal-title"><div className="modal-top"><div><span className="eyebrow">A low-pressure first step</span><h2 id="call-modal-title">Let’s find<br />a good time.</h2></div><button className="close-button" onClick={onClose} aria-label="Close booking dialog" data-testid="button-close-modal"><X size={18} /></button></div>{confirmed ? <div className="modal-confirmed"><Check size={25} color="var(--signal-dark)" /><p><strong>That is on the calendar.</strong><br />I will send a note to confirm the details at {content.email}.</p></div> : <><p>Pick a placeholder slot below and I will follow up with a real calendar invite.</p><div className="time-options">{['Tuesday · 10:00 AM', 'Wednesday · 2:30 PM', 'Thursday · 09:00 AM', 'Friday · 11:30 AM'].map((time) => <button className={`time-option ${selected === time ? 'selected' : ''}`} key={time} onClick={() => setSelected(time)} data-testid={`button-time-${time.split(' ')[0].toLowerCase()}`}><strong>{time}</strong><span>30 min · conversation</span></button>)}</div><div className="modal-actions"><button className="button button-primary" onClick={() => setConfirmed(true)} data-testid="button-confirm-call">Request this time <ArrowUpRight size={15} /></button><button className="button button-quiet" onClick={onClose} data-testid="button-cancel-call">Not yet</button></div></>}</motion.div></motion.div></AnimatePresence>;
+
+  useEffect(() => {
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose();
+    };
+    document.addEventListener('keydown', closeOnEscape);
+    return () => document.removeEventListener('keydown', closeOnEscape);
+  }, [onClose]);
+
+  return (
+    <AnimatePresence>
+      <motion.div
+        className="modal-backdrop"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        onMouseDown={(event) => {
+          if (event.currentTarget === event.target) onClose();
+        }}
+      >
+        <motion.div
+          className="modal"
+          initial={{ y: 20, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          exit={{ y: 20, opacity: 0 }}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="call-modal-title"
+        >
+          <div className="modal-top">
+            <div>
+              <span className="eyebrow">A low-pressure first step</span>
+              <h2 id="call-modal-title">
+                Let’s find
+                <br />a good time.
+              </h2>
+            </div>
+            <button
+              className="close-button"
+              onClick={onClose}
+              aria-label="Close booking dialog"
+              data-testid="button-close-modal"
+            >
+              <X size={18} />
+            </button>
+          </div>
+          {confirmed ? (
+            <div className="modal-confirmed">
+              <Check size={25} color="var(--signal-dark)" />
+              <p>
+                <strong>That is on the calendar.</strong>
+                <br />I will send a note to confirm the details at {content.email}.
+              </p>
+            </div>
+          ) : (
+            <>
+              <p>Pick a placeholder slot below and I will follow up with a real calendar invite.</p>
+              <div className="time-options">
+                {[
+                  'Tuesday · 10:00 AM',
+                  'Wednesday · 2:30 PM',
+                  'Thursday · 09:00 AM',
+                  'Friday · 11:30 AM',
+                ].map((time) => (
+                  <button
+                    className={`time-option ${selected === time ? 'selected' : ''}`}
+                    key={time}
+                    onClick={() => setSelected(time)}
+                    data-testid={`button-time-${time.split(' ')[0].toLowerCase()}`}
+                  >
+                    <strong>{time}</strong>
+                    <span>30 min · conversation</span>
+                  </button>
+                ))}
+              </div>
+              <div className="modal-actions">
+                <button
+                  className="button button-primary"
+                  onClick={() => setConfirmed(true)}
+                  data-testid="button-confirm-call"
+                >
+                  Request this time <ArrowUpRight size={15} />
+                </button>
+                <button
+                  className="button button-quiet"
+                  onClick={onClose}
+                  data-testid="button-cancel-call"
+                >
+                  Not yet
+                </button>
+              </div>
+            </>
+          )}
+        </motion.div>
+      </motion.div>
+    </AnimatePresence>
+  );
 }
 
 function Home() {
   const [modalOpen, setModalOpen] = useState(false);
-  return <div className="portfolio-shell"><Header onBookCall={() => setModalOpen(true)} /><main><Hero onBookCall={() => setModalOpen(true)} /><About /><Skills /><Experience /><Works /><Awards /><Articles /><Testimonials /><Contact /></main>{modalOpen && <CallModal onClose={() => setModalOpen(false)} />}</div>;
+
+  return (
+    <div className="portfolio-shell">
+      <Header onBookCall={() => setModalOpen(true)} />
+      <main>
+        <Hero onBookCall={() => setModalOpen(true)} />
+        <About />
+        <EducationGroup />
+        <Experience />
+        <Works />
+        <Awards />
+        <Articles />
+        <Testimonials />
+        <Contact />
+      </main>
+      {modalOpen && <CallModal onClose={() => setModalOpen(false)} />}
+    </div>
+  );
 }
 
-function Router() { return <Switch><Route path="/" component={Home} /><Route component={NotFound} /></Switch>; }
-function App() { return <QueryClientProvider client={queryClient}><TooltipProvider><WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}><Router /></WouterRouter></TooltipProvider></QueryClientProvider>; }
+function Router() {
+  return (
+    <Switch>
+      <Route path="/" component={Home} />
+      <Route component={NotFound} />
+    </Switch>
+  );
+}
+
+function App() {
+  return (
+    <QueryClientProvider client={queryClient}>
+      <TooltipProvider>
+        <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
+          <Router />
+        </WouterRouter>
+      </TooltipProvider>
+    </QueryClientProvider>
+  );
+}
+
 export default App;

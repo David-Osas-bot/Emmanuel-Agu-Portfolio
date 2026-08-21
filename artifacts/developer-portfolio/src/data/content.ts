@@ -1,4 +1,4 @@
-export type SkillGroup = { label: string; items: string[] };
+export type EducationGroup = { label: string; items: string[] };
 export type Experience = { period: string; role: string; company: string; description: string; tags: string[] };
 export type Project = { id: string; number: string; title: string; category: string; description: string; tags: string[]; color: string; href: string };
 export type Award = { year: string; name: string; organization: string };
@@ -6,27 +6,45 @@ export type Article = { category: string; title: string; readTime: string; href:
 export type Testimonial = { quote: string; name: string; role: string; initials: string };
 
 export const content = {
-  name: 'Agu Emmanuel',
+  name: 'GenZ Manager',
   role: 'Managing Director',
   company: 'Rubels and Angels Food Court',
   location: 'Lagos, Nigeria · working across hospitality',
-  email: 'hello@rubelsandangels.com',
+  email: 'nmesoma.agu@rubelsandangels.com',
   phone: '+234 803 452 1186',
   profile: 'A hospitality operator and business leader building memorable places to eat, gather, and return to.',
   socials: [
-    { label: 'LinkedIn', href: 'https://www.linkedin.com' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/nmesoma-agu-b59773155/' },
     { label: 'Instagram', href: 'https://www.instagram.com' },
-    { label: 'WhatsApp', href: 'https://wa.me/2348034521186' },
+    { label: 'WhatsApp', href: 'https://wa.me/2348107778689' },
   ],
-  skills: [
-    { label: 'Guest experience', items: ['Service standards', 'Guest journey', 'Food quality', 'Atmosphere', 'Feedback loops'] },
-    { label: 'Operations', items: ['P&L ownership', 'Cost control', 'SOPs', 'Vendor relations', 'Performance reviews'] },
-    { label: 'People & growth', items: ['Team development', 'Partnerships', 'Brand direction', 'Community', 'New concepts'] },
-  ] satisfies SkillGroup[],
+  educations: [
+    {
+      label: 'Academic & Legal Foundations',
+      items: [
+        'THE NIGERIAN LAW SCHOOL – AUGUSTINE NNAMANI CAMPUS, ENUGU – 2018/2019',
+        'LAGOS STATE UNIVERSITY – OJO, LAGOS – 2013 -2018',
+      ],
+    },
+    {
+      label: 'Certifications & Compliance',
+      items: [
+        'Barrister at Law (BL) – Second Class (Lower Division) Honors',
+        'Bachelor of Laws (LLB) – Second Class (Upper Division) Honors',
+      ],
+    },
+  ] satisfies EducationGroup[],
+
   experience: [
-    { period: '2025 — Present', role: 'Managing Director', company: 'Rubels and Angels Food Court · Lagos', description: 'Leading the commercial and operational direction of a hospitality destination, balancing warm service with disciplined systems, profitable growth, and a culture people want to be part of.', tags: ['Operations', 'Leadership', 'Guest experience'] },
-    { period: '2023 — 25', role: 'Operations & Experience Lead', company: 'Rubels and Angels Food Court · Lagos', description: 'Built practical service rhythms across front and back of house, introduced clearer team ownership, and turned guest feedback into visible improvements on the floor.', tags: ['Service design', 'Team development', 'Quality'] },
-    { period: '2021 — 23', role: 'Hospitality Business Manager', company: 'Independent food and beverage ventures · Nigeria', description: 'Supported growing operators with day-to-day management, supplier coordination, financial discipline, and the details that make a busy venue feel considered.', tags: ['P&L', 'Partnerships', 'Procurement'] },
+    { period: 'January 2020 — Present', role: 'Managing Director & CEO', company: 'RUBELS AND ANGELS LIMITED · Lagos', description: 'Leading the commercial and operational direction of a hospitality destination, balancing warm service with disciplined systems, profitable growth, and a culture people want to be part of.', tags: ['Operations', 'Leadership', 'Guest experience'] },
+    { period: 'November 2019 — Present', role: 'Operations Manager & CEO', company: 'RUBELS AND ANGELS LIMITED · Lagos', description: 'Built practical service rhythms across front and back of house, introduced clearer team ownership, and turned guest feedback into visible improvements on the floor.', tags: ['Service design', 'Team development', 'Quality'] },
+    {
+      period: 'November 2020 — June 2022',
+      role: 'Strategy/Marketing',
+      company: 'CHAPTERS & HEIGHTS GROUP · Nigeria',
+      description: 'Led strategic marketing campaigns and brand positioning across business units, aligning consumer engagement with commercial goals to drive brand visibility and venue footfall.',
+      tags: ['Brand Strategy', 'Market Growth', 'Campaigns']
+    }
   ] satisfies Experience[],
   education: [
     { title: 'Hospitality & Business Leadership', school: 'Professional development · 2024' },
@@ -56,3 +74,5 @@ export const content = {
     { quote: 'The standard is high, but it is never cold. Agu makes people feel trusted enough to do their best work.', name: 'Ifeoma Nwosu', role: 'Food and beverage partner', initials: 'IN' },
   ] satisfies Testimonial[],
 };
+
+
