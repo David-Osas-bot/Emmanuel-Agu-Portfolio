@@ -89,7 +89,7 @@ function Header({ onBookCall }: { onBookCall: () => void }) {
           onClick={() => scrollToSection('intro', () => setMenuOpen(false))}
           data-testid="button-brand"
         >
-          <span className="brand-mark" aria-hidden="true" /> GENZ MANAGER
+          <span className="brand-mark" aria-hidden="true" /> GENZ CEO
         </button>
         <button
           className="menu-toggle"
@@ -153,7 +153,7 @@ function Hero({ onBookCall }: { onBookCall: () => void }) {
           </Reveal>
           <Reveal delay={1}>
             <h1 className="hero-title">
-              GenZ <em>Manager.</em>
+              GenZ <em>CEO.</em>
               <br />
               Making room
               <br />
@@ -229,15 +229,15 @@ function About() {
           <Reveal delay={1}>
             <div>
               <p className="about-copy">
-               {content.name} is dedicated to continuous learning, personal growth, 
-                and creating impactful ventures that generate value and opportunities for others.<br/>
-                <span>Passionate about entrepreneurship and service excellence</span>{' '}: <br/>
-                he continually seeks opportunities to expand his expertise and develop solutions 
+                {content.name} is dedicated to continuous learning, personal growth,
+                and creating impactful ventures that generate value and opportunities for others.<br />
+                <span>Passionate about entrepreneurship and service excellence</span>{' '}: <br />
+                he continually seeks opportunities to expand his expertise and develop solutions
                 that improve business performance and deliver meaningful experiences to customers and communities.
               </p>
               <div className="about-details">
                 <div>
-                  <span className="stat-number">5+</span>
+                  <span className="stat-number">7+</span>
                   <span className="stat-label">years in hospitality leadership</span>
                 </div>
                 <div>
@@ -350,7 +350,6 @@ function Experience() {
               {content.education.map((item) => (
                 <div className="education-card" key={item.title}>
                   <h4>{item.title}</h4>
-                  <p>{item.school}</p>
                 </div>
               ))}
             </div>
@@ -428,7 +427,6 @@ function Works() {
     </section>
   );
 }
-
 function Awards() {
   return (
     <section className="section awards" id="awards">
@@ -436,16 +434,15 @@ function Awards() {
         <Reveal>
           <div className="section-header">
             <div>
-              <span className="eyebrow">03 / Recognition</span>
+              <span className="eyebrow">03 / Accomplishments</span>
               <h2 className="section-title">
-                A few
+                Key
                 <br />
-                <em>markers.</em>
+                <em>milestones.</em>
               </h2>
             </div>
             <p className="section-intro">
-              Recognition is a lagging indicator. Still, it is meaningful when the work gets
-              noticed by the people closest to it.
+              A record of strategic leadership, operational efficiency, and technological innovation across hospitality enterprise management.
             </p>
           </div>
         </Reveal>
@@ -456,7 +453,18 @@ function Awards() {
                 <span className="award-year">{award.year}</span>
                 <span className="award-name">{award.name}</span>
                 <span className="award-org">{award.organization}</span>
-                <ArrowUpRight size={16} />
+                {award.href ? (
+                  <a
+                    href={award.href}
+                    target={award.href.startsWith('http') ? '_blank' : '_self'}
+                    rel="noopener noreferrer"
+                    className="award-link"
+                  >
+                    <ArrowUpRight size={16} />
+                  </a>
+                ) : (
+                  <ArrowUpRight size={16} />
+                )}
               </div>
             </Reveal>
           ))}
@@ -630,7 +638,7 @@ function Contact() {
           </Reveal>
         </div>
         <footer className="footer">
-          <span>© 2025 Agu Emmanuel. Hospitality, with intent.</span>
+          <span>© 2025 GenZ CEO. Business and Hospitality, with intent.</span>
           <div className="socials">
             {content.socials.map((social) => (
               <a

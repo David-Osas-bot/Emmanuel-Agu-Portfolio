@@ -1,16 +1,16 @@
 export type EducationGroup = { label: string; items: string[] };
 export type Experience = { period: string; role: string; company: string; description: string; tags: string[] };
 export type Project = { id: string; number: string; title: string; category: string; description: string; tags: string[]; color: string; href: string };
-export type Award = { year: string; name: string; organization: string };
+export type Award = { year: string; name: string; organization: string; href?: string };
 export type Article = { category: string; title: string; readTime: string; href: string };
 export type Testimonial = { quote: string; name: string; role: string; initials: string };
 
 export const content = {
-  name: 'GenZ Manager',
+  name: 'GenZ CEO',
   role: 'Managing Director',
   company: 'Rubels and Angels Food Court',
   location: 'Lagos, Nigeria · working across hospitality',
-  email: 'nmesoma.agu@rubelsandangels.com',
+  email: 'nmesomaagu@gmail.com',
   phone: '+234 803 452 1186',
   profile: 'A hospitality operator and business leader building memorable places to eat, gather, and return to.',
   socials: [
@@ -47,10 +47,10 @@ export const content = {
     }
   ] satisfies Experience[],
   education: [
-    { title: 'Hospitality & Business Leadership', school: 'Professional development · 2024' },
-    { title: 'Operations Management', school: 'Executive learning · 2023' },
-    { title: 'Food Safety & Service Standards', school: 'Industry certification · 2022' },
-    { title: 'Business Administration', school: 'Undergraduate studies · Nigeria' },
+    { title: 'Hospitality & Business Leadership' },
+    { title: 'Operations Management' },
+    { title: 'Food Safety & Service Standards' },
+    { title: 'Business Administration' },
   ],
   projects: [
     { id: 'guest-journey', number: '01', title: 'The guest journey', category: 'EXPERIENCE / SERVICE', description: 'A practical service reset across arrival, ordering, dining, and return visits — making every handoff feel clear, warm, and intentional.', tags: ['Guest experience', 'Standards', 'Feedback'], color: 'art-saffron', href: '#contact' },
@@ -58,10 +58,36 @@ export const content = {
     { id: 'partner-table', number: '03', title: 'The partner table', category: 'GROWTH / PARTNERSHIPS', description: 'A considered approach to suppliers, collaborators, and community partners that grows the business without losing its character.', tags: ['Partnerships', 'Commercial', 'Community'], color: 'art-olive', href: '#contact' },
   ] satisfies Project[],
   awards: [
-    { year: '2025', name: 'Operational excellence', organization: 'Rubels and Angels Food Court' },
-    { year: '2024', name: 'Guest experience leadership', organization: 'Hospitality community recognition' },
-    { year: '2023', name: 'People-first team builder', organization: 'Food and beverage partners' },
-    { year: '2022', name: 'Emerging hospitality operator', organization: 'Local business network' },
+    {
+      year: '2024 – Present',
+      name: 'Founder & CEO',
+      organization: 'Sandwich AI · AI-Powered Restaurant Management Platform',
+      href: 'https://sandwichai.co/',
+    },
+    {
+      year: '2024 – Present',
+      name: 'Founder & CEO',
+      organization: 'FoodieBanc · Food Delivery & Food Subscription Platform',
+      href: 'https://foodiebanc.com/',
+    },
+    {
+      year: '2024 – Present',
+      name: 'Founder & CEO',
+      organization: 'Recruit AI · AI-Powered Recruitment Platform',
+      href: '#contact/',
+    },
+    {
+      year: '2022 – Present',
+      name: 'Group Managing Director & CEO',
+      organization: 'Rubels & Angels Limited · Scaled Revenue $150K to $2.5M+',
+      href: 'https://rubelsandangels.com/',
+    },
+    {
+      year: '2019 – 2022',
+      name: 'Operations Manager',
+      organization: 'Rubels & Angels Limited · Operations & Service Efficiency',
+      href: 'https://rubelsandangels.com/',
+    },
   ] satisfies Award[],
   articles: [
     { category: 'OPERATIONS', title: 'A good service standard should make the room feel more human', readTime: '6 min read', href: '#contact' },
@@ -69,7 +95,7 @@ export const content = {
     { category: 'GROWTH', title: 'Hospitality grows stronger when every partner has a seat', readTime: '4 min read', href: '#contact' },
   ] satisfies Article[],
   testimonials: [
-    { quote: 'Agu brings calm to a busy room. He sees the commercial picture without losing sight of the guest or the person serving them.', name: 'Chinonso Eze', role: 'Hospitality partner', initials: 'CE' },
+    { quote: 'GenZ CEO brings calm to a busy room. He sees the commercial picture without losing sight of the guest or the person serving them.', name: 'Chinonso Eze', role: 'Hospitality partner', initials: 'CE' },
     { quote: 'He has a rare ability to turn a big ambition into the next clear shift, the next conversation, and the next measurable improvement.', name: 'Tomi Adeyemi', role: 'Operations colleague', initials: 'TA' },
     { quote: 'The standard is high, but it is never cold. Agu makes people feel trusted enough to do their best work.', name: 'Ifeoma Nwosu', role: 'Food and beverage partner', initials: 'IN' },
   ] satisfies Testimonial[],
