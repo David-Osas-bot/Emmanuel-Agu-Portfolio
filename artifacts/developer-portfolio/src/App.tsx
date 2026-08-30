@@ -16,6 +16,7 @@ import { Route, Switch, Router as WouterRouter } from 'wouter';
 import { content, Project } from '@/data/content';
 import portraitImage from '@assets/WhatsApp_Image_2026-07-31_at_5.07.16_PM_1786099657036.jpeg';
 import '@/index.css';
+import cvFile from "@assets/Agu-Emmanuel-CV.pdf";
 
 const queryClient = new QueryClient();
 
@@ -130,17 +131,6 @@ function Header({ onBookCall }: { onBookCall: () => void }) {
 }
 
 function Hero({ onBookCall }: { onBookCall: () => void }) {
-  const downloadProfile = () => {
-    const profile = `${content.name}\n${content.role}, ${content.company}\n\n${content.profile}\n\nExperience\n${content.experience
-      .map((item) => `${item.role}, ${item.company} (${item.period})`)
-      .join('\n')}\n\n${content.email}\n${content.phone}`;
-    const url = URL.createObjectURL(new Blob([profile], { type: 'text/plain' }));
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'Agu-Emmanuel-Profile.txt';
-    link.click();
-    URL.revokeObjectURL(url);
-  };
 
   return (
     <section className="hero" id="intro">
@@ -175,13 +165,14 @@ function Hero({ onBookCall }: { onBookCall: () => void }) {
               >
                 Book a conversation <ArrowUpRight size={15} />
               </button>
-              <button
+              <a
                 className="button button-quiet"
-                onClick={downloadProfile}
+                href={cvFile}
+                download="Agu-Emmanuel-CV.pdf"
                 data-testid="button-download-cv"
               >
                 <Download size={15} /> Download profile
-              </button>
+              </a>
             </div>
           </Reveal>
         </div>
@@ -552,12 +543,37 @@ function Testimonials() {
 }
 
 function Contact() {
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
 
-  const submit = (event: FormEvent<HTMLFormElement>) => {
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setSent(true);
-    event.currentTarget.reset();
+    setStatus('sending');
+
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    formData.append('access_key', 'a4aaba42-9cc6-4fe7-9813-e0ecd25068b3');
+    // Optional but nice to have:
+    formData.append('subject', 'New message from GenZ CEO portfolio');
+    formData.append('from_name', 'GenZ CEO Portfolio');
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: formData,
+      });
+      const result = await response.json();
+
+      if (result.success) {
+        setStatus('sent');
+        form.reset();
+      } else {
+        console.error('Web3Forms error:', result);
+        setStatus('error');
+      }
+    } catch (error) {
+      console.error('Contact form submit failed:', error);
+      setStatus('error');
+    }
   };
 
   return (
@@ -587,7 +603,7 @@ function Contact() {
           </Reveal>
           <Reveal delay={1}>
             <form className="contact-form" onSubmit={submit} data-testid="form-contact">
-              {sent ? (
+              {status === 'sent' ? (
                 <div className="form-success" data-testid="status-contact-success">
                   <Check size={17} /> Thanks — I will get back to you within two working
                   days.

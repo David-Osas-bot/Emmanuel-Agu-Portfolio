@@ -26,6 +26,7 @@ export default defineConfig(({ command }) => {
 
   return {
     base: basePath,
+    assetsInclude: ['**/*.pdf'],
     plugins: [
       react(),
       tailwindcss(),
