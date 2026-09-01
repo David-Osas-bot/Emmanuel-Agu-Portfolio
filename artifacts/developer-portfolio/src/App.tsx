@@ -77,7 +77,7 @@ function Header({ onBookCall }: { onBookCall: () => void }) {
   const navItems = [
     ['intro', 'Intro'],
     ['about', 'About'],
-    ['work', 'Works'],
+    // ['work', 'Works'],
     ['awards', 'Awards'],
     ['articles', 'Articles'],
   ];
@@ -361,63 +361,63 @@ function ProjectArt({ project }: { project: Project }) {
   );
 }
 
-function Works() {
-  return (
-    <section className="section work-section" id="work">
-      <div className="container">
-        <Reveal>
-          <div className="section-header">
-            <h2 className="section-title">
-              Selected
-              <br />
-              <em>initiatives.</em>
-            </h2>
-            <p className="section-intro">
-              Operating ideas where the guest, the team, and the business can all move forward
-              together.
-            </p>
-          </div>
-        </Reveal>
-        <div className="projects">
-          {content.projects.map((project, index) => (
-            <Reveal key={project.id} delay={(index % 3) + 1}>
-              <article
-                className="project-card"
-                data-testid={`project-card-${project.id}`}
-              >
-                <ProjectArt project={project} />
-                <div className="project-body">
-                  <div className="project-meta">
-                    <span>{project.category}</span>
-                    <span>Initiative {project.number}</span>
-                  </div>
-                  <h3 className="project-title">{project.title}</h3>
-                  <p className="project-description">{project.description}</p>
-                  <div className="project-footer">
-                    <div className="skill-list">
-                      {project.tags.map((tag) => (
-                        <span className="tech-pill" key={tag}>
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                    <a
-                      className="project-link"
-                      href={project.href}
-                      data-testid={`link-project-${project.id}`}
-                    >
-                      Explore <ExternalLink size={14} />
-                    </a>
-                  </div>
-                </div>
-              </article>
-            </Reveal>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
+// function Works() {
+//   return (
+//     <section className="section work-section" id="work">
+//       <div className="container">
+//         <Reveal>
+//           <div className="section-header">
+//             <h2 className="section-title">
+//               Selected
+//               <br />
+//               <em>initiatives.</em>
+//             </h2>
+//             <p className="section-intro">
+//               Operating ideas where the guest, the team, and the business can all move forward
+//               together.
+//             </p>
+//           </div>
+//         </Reveal>
+//         <div className="projects">
+//           {content.projects.map((project, index) => (
+//             <Reveal key={project.id} delay={(index % 3) + 1}>
+//               <article
+//                 className="project-card"
+//                 data-testid={`project-card-${project.id}`}
+//               >
+//                 <ProjectArt project={project} />
+//                 <div className="project-body">
+//                   <div className="project-meta">
+//                     <span>{project.category}</span>
+//                     <span>Initiative {project.number}</span>
+//                   </div>
+//                   <h3 className="project-title">{project.title}</h3>
+//                   <p className="project-description">{project.description}</p>
+//                   <div className="project-footer">
+//                     <div className="skill-list">
+//                       {project.tags.map((tag) => (
+//                         <span className="tech-pill" key={tag}>
+//                           {tag}
+//                         </span>
+//                       ))}
+//                     </div>
+//                     <a
+//                       className="project-link"
+//                       href={project.href}
+//                       data-testid={`link-project-${project.id}`}
+//                     >
+//                       Explore <ExternalLink size={14} />
+//                     </a>
+//                   </div>
+//                 </div>
+//               </article>
+//             </Reveal>
+//           ))}
+//         </div>
+//       </div>
+//     </section>
+//   );
+// }
 function Awards() {
   return (
     <section className="section awards" id="awards">
@@ -676,9 +676,22 @@ function Contact() {
   );
 }
 
+function useCalendlyScript() {
+  useEffect(() => {
+    if (document.getElementById('calendly-widget-script')) return;
+    const script = document.createElement('script');
+    script.id = 'calendly-widget-script';
+    script.src = 'https://assets.calendly.com/assets/external/widget.js';
+    script.async = true;
+    document.body.appendChild(script);
+  }, []);
+}
+
+const CALENDLY_URL = 'https://calendly.com/nmesomaagu';
+
 function CallModal({ onClose }: { onClose: () => void }) {
-  const [selected, setSelected] = useState('Tuesday · 10:00 AM');
   const [confirmed, setConfirmed] = useState(false);
+  useCalendlyScript();
 
   useEffect(() => {
     const closeOnEscape = (event: KeyboardEvent) => {
@@ -687,6 +700,18 @@ function CallModal({ onClose }: { onClose: () => void }) {
     document.addEventListener('keydown', closeOnEscape);
     return () => document.removeEventListener('keydown', closeOnEscape);
   }, [onClose]);
+
+  // Listen for Calendly's postMessage events to detect a real booking
+  useEffect(() => {
+    const onMessage = (e: MessageEvent) => {
+      if (e.origin !== 'https://calendly.com') return;
+      if (e.data?.event === 'calendly.event_scheduled') {
+        setConfirmed(true);
+      }
+    };
+    window.addEventListener('message', onMessage);
+    return () => window.removeEventListener('message', onMessage);
+  }, []);
 
   return (
     <AnimatePresence>
@@ -700,7 +725,7 @@ function CallModal({ onClose }: { onClose: () => void }) {
         }}
       >
         <motion.div
-          className="modal"
+          className={`modal ${confirmed ? '' : 'modal-calendly'}`}
           initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 20, opacity: 0 }}
@@ -730,46 +755,19 @@ function CallModal({ onClose }: { onClose: () => void }) {
               <Check size={25} color="var(--signal-dark)" />
               <p>
                 <strong>That is on the calendar.</strong>
-                <br />I will send a note to confirm the details at {content.email}.
+                <br />You'll get a confirmation email from Calendly — I'll follow up personally before we talk.
               </p>
             </div>
           ) : (
             <>
-              <p>Pick a placeholder slot below and I will follow up with a real calendar invite.</p>
-              <div className="time-options">
-                {[
-                  'Tuesday · 10:00 AM',
-                  'Wednesday · 2:30 PM',
-                  'Thursday · 09:00 AM',
-                  'Friday · 11:30 AM',
-                ].map((time) => (
-                  <button
-                    className={`time-option ${selected === time ? 'selected' : ''}`}
-                    key={time}
-                    onClick={() => setSelected(time)}
-                    data-testid={`button-time-${time.split(' ')[0].toLowerCase()}`}
-                  >
-                    <strong>{time}</strong>
-                    <span>30 min · conversation</span>
-                  </button>
-                ))}
-              </div>
-              <div className="modal-actions">
-                <button
-                  className="button button-primary"
-                  onClick={() => setConfirmed(true)}
-                  data-testid="button-confirm-call"
-                >
-                  Request this time <ArrowUpRight size={15} />
-                </button>
-                <button
-                  className="button button-quiet"
-                  onClick={onClose}
-                  data-testid="button-cancel-call"
-                >
-                  Not yet
-                </button>
-              </div>
+            <br/>
+              <p>Pick a time below — you'll get a real calendar invite instantly.</p>
+              <div
+                className="calendly-inline-widget"
+                data-url={CALENDLY_URL}
+                style={{ minWidth: '280px', height: '650px' }}
+                data-testid="calendly-widget"
+              />
             </>
           )}
         </motion.div>
@@ -789,7 +787,7 @@ function Home() {
         <About />
         <EducationGroup />
         <Experience />
-        <Works />
+        {/* <Works /> */}
         <Awards />
         <Articles />
         <Testimonials />
