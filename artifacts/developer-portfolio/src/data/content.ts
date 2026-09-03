@@ -79,7 +79,7 @@ export const content = {
     {
       year: '2022 – Present',
       name: 'Group Managing Director & CEO',
-      organization: 'Rubels & Angels Limited · Scaled Revenue $150K to $2.5M+',
+      organization: 'Rubels & Angels Limited · Scaled Revenue $150K to $30M+',
       href: 'https://rubelsandangels.com/',
     },
     {
