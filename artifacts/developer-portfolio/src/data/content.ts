@@ -18,6 +18,14 @@ export const content = {
     { label: 'Instagram', href: 'https://www.instagram.com' },
     { label: 'WhatsApp', href: 'https://wa.me/2348107778689' },
   ],
+
+  video: {
+    title: 'The 3 Skills Every Unicorn Founder Needs.',
+    description: 'GenZ CEO breaks down 3 skills needed to build a successful unicorn that rarely get said out loud.',
+    youtubeId: 'oVLKh40zX1g',
+    channelUrl: 'https://www.youtube.com/@Gen-ZManager', // TODO: swap in the real channel URL
+  },
+
   educations: [
     {
       label: 'Academic & Legal Foundations',

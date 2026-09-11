@@ -7,6 +7,7 @@ import {
   Check,
   Download,
   ExternalLink,
+  Play,
   Menu,
   X,
 } from 'lucide-react';
@@ -77,7 +78,7 @@ function Header({ onBookCall }: { onBookCall: () => void }) {
   const navItems = [
     ['intro', 'Intro'],
     ['about', 'About'],
-    // ['work', 'Works'],
+    ['video', 'Video'],
     ['awards', 'Awards'],
     ['articles', 'Articles'],
   ];
@@ -361,63 +362,73 @@ function ProjectArt({ project }: { project: Project }) {
   );
 }
 
-// function Works() {
-//   return (
-//     <section className="section work-section" id="work">
-//       <div className="container">
-//         <Reveal>
-//           <div className="section-header">
-//             <h2 className="section-title">
-//               Selected
-//               <br />
-//               <em>initiatives.</em>
-//             </h2>
-//             <p className="section-intro">
-//               Operating ideas where the guest, the team, and the business can all move forward
-//               together.
-//             </p>
-//           </div>
-//         </Reveal>
-//         <div className="projects">
-//           {content.projects.map((project, index) => (
-//             <Reveal key={project.id} delay={(index % 3) + 1}>
-//               <article
-//                 className="project-card"
-//                 data-testid={`project-card-${project.id}`}
-//               >
-//                 <ProjectArt project={project} />
-//                 <div className="project-body">
-//                   <div className="project-meta">
-//                     <span>{project.category}</span>
-//                     <span>Initiative {project.number}</span>
-//                   </div>
-//                   <h3 className="project-title">{project.title}</h3>
-//                   <p className="project-description">{project.description}</p>
-//                   <div className="project-footer">
-//                     <div className="skill-list">
-//                       {project.tags.map((tag) => (
-//                         <span className="tech-pill" key={tag}>
-//                           {tag}
-//                         </span>
-//                       ))}
-//                     </div>
-//                     <a
-//                       className="project-link"
-//                       href={project.href}
-//                       data-testid={`link-project-${project.id}`}
-//                     >
-//                       Explore <ExternalLink size={14} />
-//                     </a>
-//                   </div>
-//                 </div>
-//               </article>
-//             </Reveal>
-//           ))}
-//         </div>
-//       </div>
-//     </section>
-//   );
-// }
+
+function VideoSection() {
+  const [playing, setPlaying] = useState(false);
+  const { youtubeId, title, description, channelUrl } = content.video;
+
+  return (
+    <section className="section" id="video">
+      <div className="container">
+        <Reveal>
+          <div className="section-header">
+            <span className="eyebrow">In motion</span>
+            <h2 className="section-title">
+              See it
+              <br />
+              <em>in action.</em>
+            </h2>
+            <p className="section-intro">{description}</p>
+          </div>
+        </Reveal>
+        <Reveal delay={1}>
+          <div className="video-frame">
+            {playing ? (
+              <iframe
+                className="video-iframe"
+                src={`https://www.youtube.com/embed/${youtubeId}?autoplay=1&rel=0`}
+                title={title}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+                data-testid="video-embed"
+              />
+            ) : (
+              <button
+                className="video-thumb"
+                onClick={() => setPlaying(true)}
+                aria-label={`Play video: ${title}`}
+                data-testid="button-play-video"
+              >
+                <img
+                  className="video-thumb-image"
+                  src={`https://img.youtube.com/vi/${youtubeId}/maxresdefault.jpg`}
+                  alt={title}
+                  loading="lazy"
+                />
+                <span className="video-play-icon" aria-hidden="true">
+                  <Play size={28} fill="currentColor" />
+                </span>
+              </button>
+            )}
+          </div>
+          <div className="video-footer">
+            <span className="video-caption">{title}</span>
+            <a
+              className="video-channel-link"
+              href={channelUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid="link-video-channel"
+            >
+              Visit the channel <ArrowUpRight size={15} />
+            </a>
+          </div>
+        </Reveal>
+      </div >
+    </section >
+  );
+}
+
 function Awards() {
   return (
     <section className="section awards" id="awards">
@@ -760,7 +771,7 @@ function CallModal({ onClose }: { onClose: () => void }) {
             </div>
           ) : (
             <>
-            <br/>
+              <br />
               <p>Pick a time below — you'll get a real calendar invite instantly.</p>
               <div
                 className="calendly-inline-widget"
@@ -776,6 +787,7 @@ function CallModal({ onClose }: { onClose: () => void }) {
   );
 }
 
+
 function Home() {
   const [modalOpen, setModalOpen] = useState(false);
 
@@ -787,7 +799,7 @@ function Home() {
         <About />
         <EducationGroup />
         <Experience />
-        {/* <Works /> */}
+        <VideoSection />
         <Awards />
         <Articles />
         <Testimonials />
@@ -797,6 +809,7 @@ function Home() {
     </div>
   );
 }
+
 
 function Router() {
   return (
