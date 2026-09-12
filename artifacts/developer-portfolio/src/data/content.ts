@@ -6,7 +6,7 @@ export type Article = { category: string; title: string; readTime: string; href:
 export type Testimonial = { quote: string; name: string; role: string; initials: string };
 
 export const content = {
-  name: 'GenZ CEO',
+  name: 'GenZ Manager',
   role: 'Managing Director',
   company: 'Rubels and Angels Food Court',
   location: 'Lagos, Nigeria · working across hospitality',
@@ -21,7 +21,7 @@ export const content = {
 
   video: {
     title: 'The 3 Skills Every Unicorn Founder Needs.',
-    description: 'GenZ CEO breaks down 3 skills needed to build a successful unicorn that rarely get said out loud.',
+    description: 'GenZ Manager breaks down 3 skills needed to build a successful unicorn that rarely get said out loud.',
     youtubeId: 'oVLKh40zX1g',
     channelUrl: 'https://www.youtube.com/@Gen-ZManager', // TODO: swap in the real channel URL
   },
@@ -103,7 +103,7 @@ export const content = {
     { category: 'GROWTH', title: 'Hospitality grows stronger when every partner has a seat', readTime: '4 min read', href: '#contact' },
   ] satisfies Article[],
   testimonials: [
-    { quote: 'GenZ CEO brings calm to a busy room. He sees the commercial picture without losing sight of the guest or the person serving them.', name: 'Chinonso Eze', role: 'Hospitality partner', initials: 'CE' },
+    { quote: 'GenZ Manager brings calm to a busy room. He sees the commercial picture without losing sight of the guest or the person serving them.', name: 'Chinonso Eze', role: 'Hospitality partner', initials: 'CE' },
     { quote: 'He has a rare ability to turn a big ambition into the next clear shift, the next conversation, and the next measurable improvement.', name: 'Tomi Adeyemi', role: 'Operations colleague', initials: 'TA' },
     { quote: 'The standard is high, but it is never cold. Agu makes people feel trusted enough to do their best work.', name: 'Ifeoma Nwosu', role: 'Food and beverage partner', initials: 'IN' },
   ] satisfies Testimonial[],

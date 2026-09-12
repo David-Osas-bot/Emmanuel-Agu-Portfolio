@@ -104,7 +104,7 @@ a {
 }
 
 .section-intro {
-  color: var(--ink-soft);
+  color: var(--night);
   font-size: 14px;
   line-height: 1.8;
   max-width: 330px;

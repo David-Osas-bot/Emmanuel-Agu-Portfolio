@@ -91,7 +91,7 @@ function Header({ onBookCall }: { onBookCall: () => void }) {
           onClick={() => scrollToSection('intro', () => setMenuOpen(false))}
           data-testid="button-brand"
         >
-          <span className="brand-mark" aria-hidden="true" /> GENZ CEO
+          <span className="brand-mark" aria-hidden="true" /> GENZ Manager
         </button>
         <button
           className="menu-toggle"
@@ -144,7 +144,7 @@ function Hero({ onBookCall }: { onBookCall: () => void }) {
           </Reveal>
           <Reveal delay={1}>
             <h1 className="hero-title">
-              GenZ <em>CEO.</em>
+              GenZ <em>Manager.</em>
               <br />
               Making room
               <br />
