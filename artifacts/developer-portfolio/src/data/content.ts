@@ -44,16 +44,29 @@ export const content = {
   ] satisfies EducationGroup[],
 
   experience: [
-    { period: 'January 2020 — Present', role: 'Managing Director & CEO', company: 'RUBELS AND ANGELS LIMITED · Lagos', description: 'Leading the commercial and operational direction of a hospitality destination, balancing warm service with disciplined systems, profitable growth, and a culture people want to be part of.', tags: ['Operations', 'Leadership', 'Guest experience'] },
-    { period: 'November 2019 — Present', role: 'Operations Manager & CEO', company: 'RUBELS AND ANGELS LIMITED · Lagos', description: 'Built practical service rhythms across front and back of house, introduced clearer team ownership, and turned guest feedback into visible improvements on the floor.', tags: ['Service design', 'Team development', 'Quality'] },
-    {
-      period: 'November 2020 — June 2022',
-      role: 'Strategy/Marketing',
-      company: 'CHAPTERS & HEIGHTS GROUP · Nigeria',
-      description: 'Led strategic marketing campaigns and brand positioning across business units, aligning consumer engagement with commercial goals to drive brand visibility and venue footfall.',
-      tags: ['Brand Strategy', 'Market Growth', 'Campaigns']
-    }
-  ] satisfies Experience[],
+  {
+    period: 'February 2024 — Present',
+    role: 'Founder & CEO',
+    company: 'SANDWICH AI · Restaurant Operations Platform',
+    description: 'Founded an AI-powered operations platform that unifies kitchen, procurement, stock control, finance, and HR into one real-time system — replacing guesswork with data across every department of a restaurant business.',
+    tags: ['Product Strategy', 'AI/Automation', 'Restaurant Tech'],
+  },
+  {
+    period: 'January 2024 — Present',
+    role: 'Founder & CEO',
+    company: 'FOODIEBANC · Food Delivery & Subscription Platform',
+    description: 'Launched a subscription-based food delivery platform giving members flexible monthly plans for planned meals and reliable delivery — extending hospitality expertise into a scalable, tech-driven consumer product.',
+    tags: ['Product Strategy', 'Subscriptions', 'Consumer Growth'],
+  },
+  { period: 'January 2020 — Present', role: 'Managing Director & CEO', company: 'RUBELS AND ANGELS LIMITED · Lagos', description: 'Leading the commercial and operational direction of a hospitality destination, balancing warm service with disciplined systems, profitable growth, and a culture people want to be part of.', tags: ['Operations', 'Leadership', 'Guest experience'] },
+  {
+    period: 'November 2020 — Present',
+    role: 'Strategy/Marketing',
+    company: 'CHAPTERS & HEIGHTS GROUP · Nigeria',
+    description: 'Led strategic marketing campaigns and brand positioning across business units, aligning consumer engagement with commercial goals to drive brand visibility and venue footfall.',
+    tags: ['Brand Strategy', 'Market Growth', 'Campaigns']
+  }
+] satisfies Experience[],
   education: [
     { title: 'Hospitality & Business Leadership' },
     { title: 'Operations Management' },
