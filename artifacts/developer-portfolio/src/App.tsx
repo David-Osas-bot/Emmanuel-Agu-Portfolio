@@ -431,7 +431,7 @@ function VideoSection() {
 
 function Awards() {
   return (
-    <section className="section awards" id="awards">
+    <section className="section work-section" id="awards">
       <div className="container">
         <Reveal>
           <div className="section-header">
@@ -444,37 +444,49 @@ function Awards() {
               </h2>
             </div>
             <p className="section-intro">
-              A record of strategic leadership, operational efficiency, and technological innovation across hospitality enterprise management.
+              Ventures built and businesses scaled, from hospitality to AI-driven platforms.
             </p>
           </div>
         </Reveal>
-        <div className="award-list">
+        <div className="projects">
           {content.awards.map((award, index) => (
             <Reveal key={award.name} delay={(index % 3) + 1}>
-              <div className="award-row" data-testid={`award-${index}`}>
-                <span className="award-year">{award.year}</span>
-                <span className="award-name">{award.name}</span>
-                <span className="award-org">{award.organization}</span>
-                {award.href ? (
-                  <a
-                    href={award.href}
-                    target={award.href.startsWith('http') ? '_blank' : '_self'}
-                    rel="noopener noreferrer"
-                    className="award-link"
-                  >
-                    <ArrowUpRight size={16} />
-                  </a>
-                ) : (
-                  <ArrowUpRight size={16} />
-                )}
-              </div>
+              <article className="project-card" data-testid={`award-card-${index}`}>
+                <div className={`project-art ${award.color}`}>
+                  <div className="art-grid" />
+                  <div className="art-window" />
+                </div>
+                <div className="project-body">
+                  <div className="project-meta">
+                    <span>{award.category}</span>
+                    <span>{award.year}</span>
+                  </div>
+                  <h3 className="project-title">{award.name}</h3>
+                  <p className="project-description">{award.organization}</p>
+                  <p className="project-description">{award.description}</p>
+                  <div className="project-footer">
+                    {award.href && (
+                      <a
+                        className="project-link"
+                        href={award.href}
+                        target={award.href.startsWith('http') ? '_blank' : '_self'}
+                        rel="noopener noreferrer"
+                        data-testid={`link-award-${index}`}
+                      >
+                        Visit site <ArrowUpRight size={14} />
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </article>
             </Reveal>
           ))}
         </div>
       </div>
-    </section>
+    </section >
   );
 }
+
 
 function Articles() {
   return (
