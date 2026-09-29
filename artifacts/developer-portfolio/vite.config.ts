@@ -7,18 +7,11 @@ import runtimeErrorOverlay from '@replit/vite-plugin-runtime-error-modal';
 import { cartographer } from '@replit/vite-plugin-cartographer';
 import { devBanner } from '@replit/vite-plugin-dev-banner';
 
-export default defineConfig(({ command }) => {
+export default defineConfig(() => {
   const rawPort = process.env.PORT;
+  const port = Number(rawPort ?? 5173);
 
-  if (command === 'serve' && !rawPort) {
-    throw new Error(
-      'PORT environment variable is required but was not provided.',
-    );
-  }
-
-  const port = rawPort ? Number(rawPort) : undefined;
-
-  if (rawPort && (Number.isNaN(port) || (port as number) <= 0)) {
+  if (rawPort && (Number.isNaN(port) || port <= 0)) {
     throw new Error(`Invalid PORT value: "${rawPort}"`);
   }
 
@@ -62,7 +55,7 @@ export default defineConfig(({ command }) => {
       port,
       strictPort: true,
       host: '0.0.0.0',
-      allowedHosts: true,
+      allowedHosts: true as const,
       fs: {
         strict: true,
       },
@@ -70,7 +63,7 @@ export default defineConfig(({ command }) => {
     preview: {
       port,
       host: '0.0.0.0',
-      allowedHosts: true,
+      allowedHosts: true as const,
     },
   };
 });

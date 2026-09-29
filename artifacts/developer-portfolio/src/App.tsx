@@ -21,6 +21,42 @@ import cvFile from "@assets/Agu-Emmanuel-CV.pdf";
 
 const queryClient = new QueryClient();
 
+const resolveAsset = (path: string) =>
+  /^(https?:|data:|\/)/.test(path) ? path : `${import.meta.env.BASE_URL}${path}`;
+
+const liveShot = (url: string) =>
+  `https://image.thum.io/get/width/1200/crop/750/${url}`;
+
+function AwardImage({ award }: { award: (typeof content.awards)[number] }) {
+  const sources = [
+    award.image && resolveAsset(award.image),
+    award.href?.startsWith('http') ? liveShot(award.href) : undefined,
+  ].filter(Boolean) as string[];
+
+  const [index, setIndex] = useState(0);
+  const src = sources[index];
+
+  if (!src) {
+    return (
+      <div className="pf-fallback">
+        <span>{award.name}</span>
+      </div>
+    );
+  }
+
+  return (
+    <img
+      key={src}
+      src={src}
+      alt={`${award.name} website preview`}
+      loading="lazy"
+      decoding="async"
+      onError={() => setIndex((i) => i + 1)}
+    />
+  );
+}
+
+
 function Reveal({
   children,
   className = '',
@@ -429,6 +465,7 @@ function VideoSection() {
   );
 }
 
+
 function Awards() {
   return (
     <section className="section work-section" id="awards">
@@ -448,45 +485,83 @@ function Awards() {
             </p>
           </div>
         </Reveal>
-        <div className="projects">
-          {content.awards.map((award, index) => (
-            <Reveal key={award.name} delay={(index % 3) + 1}>
-              <article className="project-card" data-testid={`award-card-${index}`}>
-                <div className={`project-art ${award.color}`}>
-                  <div className="art-grid" />
-                  <div className="art-window" />
-                </div>
-                <div className="project-body">
-                  <div className="project-meta">
-                    <span>{award.category}</span>
-                    <span>{award.year}</span>
-                  </div>
-                  <h3 className="project-title">{award.name}</h3>
-                  <p className="project-description">{award.organization}</p>
-                  <p className="project-description">{award.description}</p>
-                  <div className="project-footer">
-                    {award.href && (
-                      <a
-                        className="project-link"
-                        href={award.href}
-                        target={award.href.startsWith('http') ? '_blank' : '_self'}
-                        rel="noopener noreferrer"
-                        data-testid={`link-award-${index}`}
-                      >
-                        Visit site <ArrowUpRight size={14} />
-                      </a>
+
+        <div className="pf-grid">
+          {content.awards.map((award, index) => {
+            const external = award.href?.startsWith('http');
+            const media = (
+              <>
+                <AwardImage award={award} />
+                <span className="pf-badge">{award.category}</span>
+              </>
+            );
+
+            return (
+              <Reveal key={award.name} delay={(index % 3) + 1} className="pf-item">
+                <article className="pf-card" data-testid={`award-card-${index}`}>
+                  {external ? (
+                    <a
+                      className="pf-media"
+                      href={award.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Visit ${award.name}`}
+                      tabIndex={-1}
+                    >
+                      {media}
+                    </a>
+                  ) : (
+                    <div className="pf-media">{media}</div>
+                  )}
+
+                  <div className="pf-body">
+                    <div className="pf-meta">
+                      <span className="pf-role">{award.organization}</span>
+                      <span>{award.year}</span>
+                    </div>
+                    <h3 className="pf-title">{award.name}</h3>
+                    <p className="pf-desc">{award.description}</p>
+                    {award.highlight && (
+                      <p className="pf-highlight">{award.highlight}</p>
                     )}
+                    <ul className="pf-tags">
+                      {award.tags.map((tag) => (
+                        <li className="pf-tag" key={tag}>
+                          {tag}
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="pf-footer">
+                      {external ? (
+                        <a
+                          className="pf-link"
+                          href={award.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          data-testid={`link-award-${index}`}
+                        >
+                          Visit site <ArrowUpRight size={14} />
+                        </a>
+                      ) : (
+                        <button
+                          className="pf-link"
+                          onClick={() => scrollToSection('contact')}
+                          data-testid={`link-award-${index}`}
+                        >
+                          Get in touch <ArrowUpRight size={14} />
+                        </button>
+                      )}
+                    </div>
                   </div>
-                </div>
-              </article>
-            </Reveal>
-          ))}
+                </article>
+              </Reveal>
+            );
+          })}
         </div>
       </div>
-    </section >
+    </section>
   );
 }
-
 
 function Articles() {
   return (

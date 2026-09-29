@@ -4,14 +4,21 @@ export type Project = { id: string; number: string; title: string; category: str
 export type Award = {
   year: string;
   name: string;
-  organization: string;
+  organization: string; // role line
   category: string;
   description: string;
+  tags: string[];
+  highlight?: string;
+  image?: string; // 'https://…' or a path inside /public, e.g. 'projects/x.png'
   href?: string;
   color: string;
 };
 export type Article = { category: string; title: string; readTime: string; href: string };
 export type Testimonial = { quote: string; name: string; role: string; initials: string };
+import priscaImg from '@assets/prisca.png';
+import sandwichImg from '@assets/sandwich.png';
+import foodiebancImg from '@assets/foodiebanc.png';
+import rubelsImg from '@assets/rubelsandangels.png';
 
 export const content = {
   name: 'GenZ Manager',
@@ -99,17 +106,23 @@ export const content = {
       year: '2024 – Present',
       name: 'Prisca AI',
       organization: 'Founder & CEO',
-      category: 'ANALYTICS / AI',
-      description: 'An analytics and ML platform that lets individuals and teams upload, connect, and explore their own data with AI-guided suggestions.',
-      href: 'https://priscaai.com/', // TODO: confirm real URL
+      category: 'Analytics / AI',
+      description:
+        'Analytics and machine learning platform for individuals and businesses. Upload a spreadsheet or connect a database and Prisca cleans, enriches and visualizes your data and trains ML models, with no code required.',
+      tags: ['Data cleaning', 'Dashboards', 'Machine learning'],
+      image: priscaImg,
+      href: 'https://priscaai.com/',
       color: 'art-saffron',
     },
     {
       year: '2024 – Present',
       name: 'Sandwich AI',
       organization: 'Founder & CEO',
-      category: 'RESTAURANT OPS',
-      description: 'AI-powered restaurant management platform.',
+      category: 'Restaurant Ops',
+      description:
+        'All-in-one restaurant management platform that brings orders, inventory, procurement, staff scheduling, payments, finance and HR into one real-time system.',
+      tags: ['Orders & inventory', 'Staff scheduling', 'Payments'],
+      image: sandwichImg,
       href: 'https://sandwichai.co/',
       color: 'art-terracotta',
     },
@@ -117,8 +130,11 @@ export const content = {
       year: '2024 – Present',
       name: 'FoodieBanc',
       organization: 'Founder & CEO',
-      category: 'FOOD DELIVERY',
-      description: 'Food delivery and subscription platform.',
+      category: 'Food Delivery',
+      description:
+        'Subscription-based food delivery platform giving members flexible monthly plans for planned meals and reliable delivery.',
+      tags: ['Meal plans', 'Delivery', 'Subscriptions'],
+      image: foodiebancImg,
       href: 'https://foodiebanc.com/',
       color: 'art-olive',
     },
@@ -126,17 +142,24 @@ export const content = {
       year: '2024 – Present',
       name: 'Recruit AI',
       organization: 'Founder & CEO',
-      category: 'RECRUITMENT',
-      description: 'AI-powered recruitment platform.',
-      href: '#contact',
+      category: 'Recruitment',
+      description:
+        'AI-powered job platform that connects job seekers and employers. Candidates discover and apply for openings that fit their skills, while employers post roles and get AI-assisted matching and shortlisting, so hiring takes days instead of weeks.',
+      tags: ['Job board', 'AI matching', 'Hiring'],
+      // image: recruitImg, // add once you have a screenshot
+      href: '#contact', // swap for the live URL when available
       color: 'art-saffron',
     },
     {
       year: '2022 – Present',
       name: 'Rubels & Angels',
       organization: 'Group Managing Director & CEO',
-      category: 'HOSPITALITY',
-      description: 'Scaled revenue from $150K to $30M+.',
+      category: 'Hospitality',
+      description:
+        'Nigerian restaurant and events destination in Lagos serving authentic dishes with a modern twist across three branches (Surulere, Akoka and Festac), with online ordering, table reservations and event hosting for up to 150 guests.',
+      highlight: 'Revenue scaled from $150K to $30M+',
+      tags: ['Restaurants', 'Events', 'Online ordering'],
+      image: rubelsImg,
       href: 'https://rubelsandangels.com/',
       color: 'art-terracotta',
     },
