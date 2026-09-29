@@ -752,7 +752,7 @@ function Contact() {
           </Reveal>
         </div>
         <footer className="footer">
-          <span>© 2025 GenZ CEO. Business and Hospitality, with intent.</span>
+          <span>© 2025 GenZ Manager. Business and Hospitality, with intent.</span>
           <div className="socials">
             {content.socials.map((social) => (
               <a
