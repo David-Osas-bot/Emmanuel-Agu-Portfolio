@@ -1255,18 +1255,6 @@ a {
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
 /* ---------- Portfolio cards (Key milestones) ---------- */
 .pf-grid {
   --pf-accent: var(--signal, #d9a441);
@@ -1527,6 +1515,155 @@ a {
 }
 
 
+
+/* ---------- Preloader ---------- */
+.pl-root {
+  --pl-accent: var(--signal, #d9a441);
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.pl-panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50.5%;
+  background: #0d0d0d;
+}
+
+.pl-top {
+  top: 0;
+}
+
+.pl-bottom {
+  bottom: 0;
+}
+
+.pl-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+.pl-mark {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  border: 1px solid var(--pl-accent);
+  border-radius: 50%;
+  animation: pl-pulse 2s ease-in-out infinite;
+}
+
+.pl-mark::after {
+  content: '';
+  position: absolute;
+  inset: 17px;
+  background: var(--pl-accent);
+  border-radius: 50%;
+}
+
+.pl-word {
+  display: flex;
+  overflow: hidden;
+  padding: 4px 0 4px 0.42em;
+  /* offsets trailing letter-spacing so it stays centred */
+  font-size: clamp(20px, 3.2vw, 30px);
+  font-weight: 600;
+  letter-spacing: 0.42em;
+  color: #fff;
+}
+
+.pl-word span {
+  display: inline-block;
+}
+
+.pl-foot {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 clamp(20px, 4vw, 48px) 36px;
+}
+
+.pl-tag {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.pl-count {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(56px, 10vw, 120px);
+  line-height: 0.9;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+.pl-count small {
+  margin-left: 4px;
+  font-size: 0.3em;
+  color: var(--pl-accent);
+}
+
+.pl-bar {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.pl-bar i {
+  display: block;
+  height: 100%;
+  background: var(--pl-accent);
+  transform-origin: left;
+  will-change: transform;
+}
+
+@keyframes pl-pulse {
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(217, 164, 65, 0.35);
+  }
+
+  50% {
+    box-shadow: 0 0 0 14px rgba(217, 164, 65, 0);
+  }
+}
+
+@media (max-width: 640px) {
+  .pl-foot {
+    padding-bottom: 28px;
+  }
+
+  .pl-tag {
+    max-width: 45%;
+    line-height: 1.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pl-mark {
+    animation: none;
+  }
+}
 
 
 
