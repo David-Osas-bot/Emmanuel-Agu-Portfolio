@@ -30,7 +30,7 @@ export const content = {
   profile: 'A hospitality operator and business leader building memorable places to eat, gather, and return to.',
   socials: [
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/nmesoma-agu-b59773155/' },
-    { label: 'Instagram', href: 'https://www.instagram.com' },
+    { label: 'Instagram', href: 'https://www.instagram.com/agunmesoma?stkn=N3oxZWdwZDVpM2d6&utm_source=qr' },
     { label: 'WhatsApp', href: 'https://wa.me/2349154094474' },
   ],
 
