@@ -161,26 +161,64 @@ a {
   text-transform: uppercase;
 }
 
-.brand-mark {
-  width: 13px;
-  height: 13px;
-  border: 1px solid var(--signal);
-  border-radius: 50%;
-  position: relative;
-}
-
-.brand-mark::after {
-  content: '';
-  position: absolute;
-  inset: 3px;
-  background: var(--signal);
-  border-radius: 50%;
-}
-
 .nav-links {
   display: flex;
   align-items: center;
   gap: 0;
+}
+
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--night);
+  transition: opacity 0.4s ease;
+  opacity: 1;
+}
+
+.preloader-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.preloader-logo-wrap {
+  position: relative;
+  width: 120px;
+  height: 120px;
+}
+
+.preloader-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.preloader-dot {
+  position: absolute;
+  top: 34.97%;
+  left: 71.45%;
+  width: 9%;
+  height: 9%;
+  transform: translate(-50%, -50%);
+  border-radius: 22%;
+  background: transparent;
+  animation: preloader-beep 1.3s ease-out infinite;
+}
+
+@keyframes preloader-beep {
+  0% {
+    box-shadow: 0 0 0 0 rgba(239, 90, 36, 0.7);
+  }
+
+  70% {
+    box-shadow: 0 0 0 14px rgba(239, 90, 36, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(239, 90, 36, 0);
+  }
 }
 
 .nav-link,
@@ -1253,6 +1291,25 @@ a {
 
 
 
+
+.brand {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-top: 0;
+  background: var(--night);
+  cursor: pointer;
+}
+
+.brand-logo {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
 
 
 /* ---------- Portfolio cards (Key milestones) ---------- */

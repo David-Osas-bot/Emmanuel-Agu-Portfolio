@@ -26,6 +26,8 @@ import { content, Project } from '@/data/content';
 import portraitImage from '@assets/WhatsApp_Image_2026-07-31_at_5.07.16_PM_1786099657036.jpeg';
 import '@/index.css';
 import cvFile from "@assets/Agu-Emmanuel-CV.pdf";
+import genzLogo from '../../../attached_assets/genz-icon.png';
+
 
 const queryClient = new QueryClient();
 
@@ -141,7 +143,7 @@ function Header({ onBookCall }: { onBookCall: () => void }) {
           onClick={() => scrollToSection('intro', () => setMenuOpen(false))}
           data-testid="button-brand"
         >
-          <span className="brand-mark" aria-hidden="true" /> GENZ Manager
+          <img src={genzLogo} alt="GenZ Manager" className="brand-logo" />
         </button>
         <button
           className="menu-toggle"
@@ -987,89 +989,41 @@ function usePreloadProgress(minMs: number) {
 
 const WORDMARK = 'GENZ MANAGER'.split('');
 const EASE = [0.76, 0, 0.24, 1] as const;
-
-function Preloader({ onFinish }: { onFinish: () => void }) {
-  const reduceMotion =
-    typeof window !== 'undefined' &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const { progress, complete } = usePreloadProgress(reduceMotion ? 500 : 2200);
+function Preloader() {
+  const [visible, setVisible] = useState(true);
+  const [fading, setFading] = useState(false);
 
   useEffect(() => {
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const fadeTimer = setTimeout(() => setFading(true), 1400);
+    const removeTimer = setTimeout(() => setVisible(false), 1800);
     return () => {
-      document.body.style.overflow = previous;
+      clearTimeout(fadeTimer);
+      clearTimeout(removeTimer);
     };
   }, []);
 
-  useEffect(() => {
-    if (complete) onFinish();
-  }, [complete, onFinish]);
+  if (!visible) return null;
 
   return (
-    <motion.div
-      className="pl-root"
-      role="status"
-      aria-live="polite"
-      aria-label="Loading"
-      exit={{ opacity: 1 }}
-      transition={{ duration: 1 }}
-    >
-      <motion.div className="pl-panel pl-top" exit={{ y: '-100%' }} transition={{ duration: 0.9, ease: EASE }} />
-      <motion.div className="pl-panel pl-bottom" exit={{ y: '100%' }} transition={{ duration: 0.9, ease: EASE }} />
-
-      <motion.div className="pl-content" exit={{ opacity: 0, y: -24 }} transition={{ duration: 0.5 }}>
-        <motion.span
-          className="pl-mark"
-          aria-hidden="true"
-          initial={{ scale: 0.6, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 0.8, ease: 'easeOut' }}
-        />
-        <div className="pl-word" aria-hidden="true">
-          {WORDMARK.map((char, i) => (
-            <motion.span
-              key={i}
-              initial={{ y: '110%' }}
-              animate={{ y: 0 }}
-              transition={{ delay: 0.25 + i * 0.05, duration: 0.7, ease: EASE }}
-            >
-              {char === ' ' ? '\u00A0' : char}
-            </motion.span>
-          ))}
-        </div>
-      </motion.div>
-
-      <motion.div className="pl-foot" exit={{ opacity: 0 }} transition={{ duration: 0.4 }}>
-        <span className="pl-tag">Managing hospitality with intent</span>
-        <span className="pl-count">
-          {Math.round(progress)}
-          <small>%</small>
-        </span>
-      </motion.div>
-
-      <motion.div className="pl-bar" exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
-        <i style={{ transform: `scaleX(${progress / 100})` }} />
-      </motion.div>
-    </motion.div>
+    <div className={`preloader ${fading ? 'preloader-out' : ''}`}>
+      <div className="preloader-logo-wrap">
+        <img src={genzLogo} alt="GenZ Manager" className="preloader-logo" />
+        <span className="preloader-dot" />
+      </div>
+    </div>
   );
 }
 
 function App() {
-  const [loading, setLoading] = useState(true);
-  const finish = useCallback(() => setLoading(false), []);
-
   return (
-    <LoadingContext.Provider value={loading}>
-      <QueryClientProvider client={queryClient}>
-        <TooltipProvider>
-          <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
-            <Router />
-          </WouterRouter>
-        </TooltipProvider>
-      </QueryClientProvider>
-      <AnimatePresence>{loading && <Preloader onFinish={finish} />}</AnimatePresence>
-    </LoadingContext.Provider>
+    <QueryClientProvider client={queryClient}>
+      <TooltipProvider>
+        <Preloader />
+        <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
+          <Router />
+        </WouterRouter>
+      </TooltipProvider>
+    </QueryClientProvider>
   );
 }
 
