@@ -31,7 +31,7 @@ export const content = {
   socials: [
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/nmesoma-agu-b59773155/' },
     { label: 'Instagram', href: 'https://www.instagram.com' },
-    { label: 'WhatsApp', href: 'https://wa.me/2348107778689' },
+    { label: 'WhatsApp', href: 'https://wa.me/2349154094474' },
   ],
 
   video: {
