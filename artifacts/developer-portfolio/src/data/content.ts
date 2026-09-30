@@ -61,7 +61,7 @@ export const content = {
   experience: [
     {
       period: '2024 — Present',
-      role: 'Founder & CEO',
+      role: 'Co-founder & CEO',
       company: 'PRISCA AI · Analytics & ML Platform',
       description: 'Founded and lead an analytics and ML platform that lets individuals and teams upload, connect, and explore their own data — pairing AI-guided suggestions with full control over cleaning, visualization, and forecasting.',
       tags: ['Founder', 'AI / ML', 'Product Strategy'],
