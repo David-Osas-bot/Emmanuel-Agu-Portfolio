@@ -59,12 +59,14 @@ export const content = {
   ] satisfies EducationGroup[],
 
   experience: [
+    { period: 'January 2020 — Present', role: 'Managing Director & CEO', company: 'RUBELS AND ANGELS LIMITED · Lagos', description: 'Leading the commercial and operational direction of a hospitality destination, balancing warm service with disciplined systems, profitable growth, and a culture people want to be part of.', tags: ['Operations', 'Leadership', 'Guest experience'] },
+    { period: 'November 2019 — Present', role: 'Operations Manager & CEO', company: 'RUBELS AND ANGELS LIMITED · Lagos', description: 'Built practical service rhythms across front and back of house, introduced clearer team ownership, and turned guest feedback into visible improvements on the floor.', tags: ['Service design', 'Team development', 'Quality'] },
     {
-      period: '2024 — Present',
-      role: 'Co-founder & CEO',
-      company: 'PRISCA AI · Analytics & ML Platform',
-      description: 'Founded and lead an analytics and ML platform that lets individuals and teams upload, connect, and explore their own data — pairing AI-guided suggestions with full control over cleaning, visualization, and forecasting.',
-      tags: ['Founder', 'AI / ML', 'Product Strategy'],
+      period: 'January 2024 — Present',
+      role: 'Founder & CEO',
+      company: 'FOODIEBANC · Food Delivery & Subscription Platform',
+      description: 'Launched a subscription-based food delivery platform giving members flexible monthly plans for planned meals and reliable delivery — extending hospitality expertise into a scalable, tech-driven consumer product.',
+      tags: ['Product Strategy', 'Subscriptions', 'Consumer Growth'],
     },
     {
       period: 'February 2024 — Present',
@@ -74,20 +76,18 @@ export const content = {
       tags: ['Product Strategy', 'AI/Automation', 'Restaurant Tech'],
     },
     {
-      period: 'January 2024 — Present',
-      role: 'Founder & CEO',
-      company: 'FOODIEBANC · Food Delivery & Subscription Platform',
-      description: 'Launched a subscription-based food delivery platform giving members flexible monthly plans for planned meals and reliable delivery — extending hospitality expertise into a scalable, tech-driven consumer product.',
-      tags: ['Product Strategy', 'Subscriptions', 'Consumer Growth'],
-    },
-    { period: 'January 2020 — Present', role: 'Managing Director & CEO', company: 'RUBELS AND ANGELS LIMITED · Lagos', description: 'Leading the commercial and operational direction of a hospitality destination, balancing warm service with disciplined systems, profitable growth, and a culture people want to be part of.', tags: ['Operations', 'Leadership', 'Guest experience'] },
-    { period: 'November 2019 — Present', role: 'Operations Manager & CEO', company: 'RUBELS AND ANGELS LIMITED · Lagos', description: 'Built practical service rhythms across front and back of house, introduced clearer team ownership, and turned guest feedback into visible improvements on the floor.', tags: ['Service design', 'Team development', 'Quality'] },
-    {
       period: 'November 2020 — June 2022',
       role: 'Strategy/Marketing',
       company: 'CHAPTERS & HEIGHTS GROUP · Nigeria',
       description: 'Led strategic marketing campaigns and brand positioning across business units, aligning consumer engagement with commercial goals to drive brand visibility and venue footfall.',
       tags: ['Brand Strategy', 'Market Growth', 'Campaigns']
+    },
+    {
+      period: '2024 — Present',
+      role: 'Co-founder',
+      company: 'PRISCA AI · Analytics & ML Platform',
+      description: 'Founded and lead an analytics and ML platform that lets individuals and teams upload, connect, and explore their own data — pairing AI-guided suggestions with full control over cleaning, visualization, and forecasting.',
+      tags: ['Founder', 'AI / ML', 'Product Strategy'],
     }
   ] satisfies Experience[],
   education: [
@@ -103,27 +103,16 @@ export const content = {
   ] satisfies Project[],
   awards: [
     {
-      year: '2024 – Present',
-      name: 'Prisca AI',
-      organization: 'Founder & CEO',
-      category: 'Analytics / AI',
+      year: '2022 – Present',
+      name: 'Rubels & Angels',
+      organization: 'Group Managing Director & CEO',
+      category: 'Hospitality',
       description:
-        'Analytics and machine learning platform for individuals and businesses. Upload a spreadsheet or connect a database and Prisca cleans, enriches and visualizes your data and trains ML models, with no code required.',
-      tags: ['Data cleaning', 'Dashboards', 'Machine learning'],
-      image: priscaImg,
-      href: 'https://priscaai.com/',
-      color: 'art-saffron',
-    },
-    {
-      year: '2024 – Present',
-      name: 'Sandwich AI',
-      organization: 'Founder & CEO',
-      category: 'Restaurant Ops',
-      description:
-        'All-in-one restaurant management platform that brings orders, inventory, procurement, staff scheduling, payments, finance and HR into one real-time system.',
-      tags: ['Orders & inventory', 'Staff scheduling', 'Payments'],
-      image: sandwichImg,
-      href: 'https://sandwichai.co/',
+        'Nigerian restaurant and events destination in Lagos serving authentic dishes with a modern twist across three branches (Surulere, Akoka and Festac), with online ordering, table reservations and event hosting for up to 150 guests.',
+      highlight: 'Revenue scaled from $150K to $30M+',
+      tags: ['Restaurants', 'Events', 'Online ordering'],
+      image: rubelsImg,
+      href: 'https://rubelsandangels.com/',
       color: 'art-terracotta',
     },
     {
@@ -140,6 +129,18 @@ export const content = {
     },
     {
       year: '2024 – Present',
+      name: 'Sandwich AI',
+      organization: 'Founder & CEO',
+      category: 'Restaurant Ops',
+      description:
+        'All-in-one restaurant management platform that brings orders, inventory, procurement, staff scheduling, payments, finance and HR into one real-time system.',
+      tags: ['Orders & inventory', 'Staff scheduling', 'Payments'],
+      image: sandwichImg,
+      href: 'https://sandwichai.co/',
+      color: 'art-terracotta',
+    },
+    {
+      year: '2024 – Present',
       name: 'Recruit AI',
       organization: 'Founder & CEO',
       category: 'Recruitment',
@@ -151,17 +152,16 @@ export const content = {
       color: 'art-saffron',
     },
     {
-      year: '2022 – Present',
-      name: 'Rubels & Angels',
-      organization: 'Group Managing Director & CEO',
-      category: 'Hospitality',
+      year: '2024 – Present',
+      name: 'Prisca AI',
+      organization: 'Co-founder',
+      category: 'Analytics / AI',
       description:
-        'Nigerian restaurant and events destination in Lagos serving authentic dishes with a modern twist across three branches (Surulere, Akoka and Festac), with online ordering, table reservations and event hosting for up to 150 guests.',
-      highlight: 'Revenue scaled from $150K to $30M+',
-      tags: ['Restaurants', 'Events', 'Online ordering'],
-      image: rubelsImg,
-      href: 'https://rubelsandangels.com/',
-      color: 'art-terracotta',
+        'Analytics and machine learning platform for individuals and businesses. Upload a spreadsheet or connect a database and Prisca cleans, enriches and visualizes your data and trains ML models, with no code required.',
+      tags: ['Data cleaning', 'Dashboards', 'Machine learning'],
+      image: priscaImg,
+      href: 'https://priscaai.com/',
+      color: 'art-saffron',
     },
   ] satisfies Award[],
 

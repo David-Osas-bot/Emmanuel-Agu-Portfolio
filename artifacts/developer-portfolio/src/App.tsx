@@ -26,7 +26,7 @@ import { content, Project } from '@/data/content';
 import portraitImage from '@assets/WhatsApp_Image_2026-07-31_at_5.07.16_PM_1786099657036.jpeg';
 import '@/index.css';
 import cvFile from "@assets/Agu-Emmanuel-CV.pdf";
-import genzLogo from '../../../attached_assets/genz-icon.png';
+import genzLogo from '../../../attached_assets/genz-logo.png';
 
 
 const queryClient = new QueryClient();
@@ -579,6 +579,24 @@ function Awards() {
   );
 }
 
+function Marquee() {
+  const names = content.awards.map((a) => a.name);
+  const loop = [...names, ...names]; // duplicated once for a seamless scroll
+
+  return (
+    <div className="marquee">
+      <div className="marquee-track">
+        {loop.map((name, i) => (
+          <span className="marquee-item" key={`${name}-${i}`}>
+            {name}
+            <span className="marquee-dot" aria-hidden="true" />
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function Articles() {
   return (
     <section className="section" id="articles">
@@ -903,7 +921,9 @@ function Home() {
         <EducationGroup />
         <Experience />
         <VideoSection />
+        <Marquee />
         <Awards />
+        <Marquee />
         <Articles />
         <Testimonials />
         <Contact />

@@ -1909,3 +1909,57 @@ a {
     width: 100%;
   }
 }
+
+
+
+.marquee {
+  position: relative;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  overflow: hidden;
+  background: var(--signal);
+  transform: rotate(-3deg);
+  padding: 18px 0;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 26s linear infinite;
+}
+
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 26px;
+  padding: 0 26px;
+  white-space: nowrap;
+  color: var(--night);
+  font: 600 clamp(1.4rem, 3vw, 2rem)/1 var(--app-font-display);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.marquee-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--night);
+  opacity: 0.55;
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
